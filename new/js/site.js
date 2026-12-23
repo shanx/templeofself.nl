@@ -12,18 +12,18 @@ const FORMULIER = 'https://script.google.com/macros/s/AKfycbwHfXmCius8pLBljWaZ45
   addEventListener('error', e => { if (e.message) fout(e.message); else if (e.target?.src?.includes('sesam')) fout('sesam.js niet geladen'); }, true);
   addEventListener('unhandledrejection', e => fout(String(e.reason?.message || e.reason)));
 
-  // Crowdfunding: 500 stippen, één per tientje
+  // Crowdfunding: een rij bogen als voortgangsbalk. Het lopende doel en het bedrag per boog staan in index.html (data-tot en data-per).
   $('opgehaald').textContent = OPGEHAALD.toLocaleString('nl-NL');
   $('gevers').textContent = GEVERS;
-  const n = Math.min(500, Math.floor(OPGEHAALD / 10)), smal = matchMedia('(max-width:700px)');
-  const teken = () => {
-    const kol = smal.matches ? 25 : 50, stap = 20, r = 6.4;
-    $('stippen').setAttribute('viewBox', `0 0 ${kol * stap} ${500 / kol * stap}`);
-    $('stippen').innerHTML = Array.from({ length: 500 }, (_, i) => `<circle class="${i < n ? 'vol' : 'leeg'}" cx="${i % kol * stap + 10}" cy="${Math.floor(i / kol) * stap + 10}" r="${r}"/>`).join('');
-  };
-  teken(); smal.addEventListener('change', teken);
-  $('stiptekst').textContent = n < 500 ? `500 stippen, één per tientje. ${n} zijn binnen.` : '500 stippen, één per tientje. Ze zijn allemaal binnen.';
-  $('stippen').setAttribute('aria-label', $('stiptekst').textContent);
+  const bogen = $('bogen'), tot = +bogen.dataset.tot, per = +bogen.dataset.per, euro = b => `€\u00a0${b.toLocaleString('nl-NL')}`;
+  bogen.innerHTML = Array.from({ length: Math.ceil(tot / per) }, (_, i) => `<i style="--nr:${i};--vol:${Math.max(0, Math.min(1, (OPGEHAALD - i * per) / per)) * 100}%"></i>`).join('');
+  bogen.setAttribute('aria-valuenow', Math.min(OPGEHAALD, tot));
+  bogen.setAttribute('aria-valuetext', `${euro(OPGEHAALD)} van ${euro(tot)}`);
+  if ('IntersectionObserver' in window) {
+    bogen.classList.add('wacht');
+    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); bogen.classList.remove('wacht'); } }, { threshold: .4 });
+    io.observe(bogen);
+  }
 
   // Film: pas laden na een klik
   const speler = $('filmspeler'), film = $('filmvideo');
@@ -34,6 +34,17 @@ const FORMULIER = 'https://script.google.com/macros/s/AKfycbwHfXmCius8pLBljWaZ45
     film.focus({ preventScroll: true });
   });
   film.addEventListener('ended', () => filmStop('Nog een keer', '30 seconden, zonder geluid'));
+
+  // Interview met David: op templeofself.nl speelt YouTube in de pagina zelf, pas na een klik. Elders (zoals in de voorbeeldversie) opent YouTube in een nieuw tabblad.
+  const interview = $('interview');
+  if (/(^|\.)templeofself\.nl$|^localhost$/.test(location.hostname)) document.querySelectorAll('#interview .start, .meteen a').forEach(a => a.addEventListener('click', e => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    const f = document.createElement('iframe');
+    f.src = `https://www.youtube-nocookie.com/embed/${interview.dataset.youtube}?autoplay=1&rel=0&hl=nl&start=${a.dataset.vanaf || 0}`;
+    f.title = 'Interview met David Frank'; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin';
+    interview.replaceChildren(f); f.focus({ preventScroll: true });
+  }));
 
   // Formulier
   const form = $('doeform'), status = $('formstatus');
