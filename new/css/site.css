@@ -18,8 +18,7 @@ a{color:inherit}
 .midden{text-align:center}
 .zacht{color:var(--zacht)}
 h1,h2,h3{font-family:var(--f-kop);font-weight:500;margin:0;letter-spacing:-.01em;text-wrap:balance}
-h1{font-size:clamp(2.1rem,4.3vw,3.4rem);line-height:1.08}
-h2{font-size:clamp(1.95rem,3.8vw,2.75rem);line-height:1.15;margin:0 0 20px}
+h1,h2{font-size:clamp(1.95rem,3.8vw,2.75rem);line-height:1.15;margin:0 0 20px}
 h3{font-size:1.5rem;line-height:1.25}
 em{font-style:italic}
 figure{margin:0}
@@ -52,8 +51,6 @@ figcaption{margin-top:12px;font-size:.88rem;line-height:1.45;color:var(--zacht)}
 
 /* opening: Sesam v5 */
 .opening{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:26px}
-.opening h1{margin-top:clamp(32px,4vw,52px)}
-.opening .intro{max-width:44em;margin:14px 0 0;color:var(--zacht);font-size:1.06rem;line-height:1.6}
 .podium,.boog{--boog:clamp(160px,30vw,420px)}
 .podium{position:relative;width:100%;margin-top:14px}
 .ring{position:absolute;inset:-12px -12px 0;border:1.5px solid var(--goud);border-bottom:0;border-radius:var(--boog) var(--boog) 0 0;pointer-events:none}
@@ -78,20 +75,6 @@ figcaption{margin-top:12px;font-size:.88rem;line-height:1.45;color:var(--zacht)}
 .onderboog:has(.zichtbaar) .bijschrift{opacity:0}
 @keyframes verschijn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @keyframes gloed{50%{box-shadow:0 0 0 2px var(--ring),0 0 0 3.5px var(--goud),0 0 42px 6px rgba(195,154,78,.6)}}
-
-/* drie woorden */
-.drie{position:relative;isolation:isolate;padding-top:clamp(72px,9vw,120px);text-align:center}
-.drie canvas{position:absolute;z-index:1;top:0;left:50%;width:100vw;height:100%;transform:translateX(-50%);pointer-events:none}
-.drie .woord{position:relative;z-index:2}
-.bogen{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(28px,4vw,52px)}
-.bogen article:nth-child(odd){margin-top:56px}
-.foto{position:relative;cursor:pointer}
-.foto::before{content:"";position:absolute;inset:-9px -9px 0;border:1.5px solid var(--goud);border-bottom:0;border-radius:999px 999px 0 0;pointer-events:none}
-.foto .beeld img{transition:transform .9s ease}
-.foto:hover .beeld img{transform:scale(1.05)}
-.foto svg{position:absolute;z-index:2;left:50%;bottom:-36px;width:72px;height:72px;margin-left:-36px;padding:19px;border-radius:50%;color:var(--hout);box-shadow:0 0 0 5px var(--linnen),0 0 0 6.5px var(--goud)}
-.woord{padding-top:58px}
-.woord h3{font-size:clamp(1.5rem,2.6vw,2rem)}
 
 /* film */
 .film{position:relative;margin-top:40px;aspect-ratio:16/9;border-radius:32px;overflow:hidden;background:#6B5A5E;box-shadow:0 40px 80px -50px rgba(46,30,20,.65)}
@@ -188,14 +171,6 @@ form [role=status]{margin:0;color:var(--hout)}
   .ring{inset:-8px -8px 0}
   .kop .logo img{width:min(336px,100%)}
   .menu a{font-size:15.5px}
-  .bogen{grid-template-columns:1fr;gap:52px;padding-inline:8px}
-  .bogen article{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;text-align:left}
-  .bogen article:nth-child(odd){margin-top:0}
-  .bogen article:nth-child(even){text-align:right}
-  .bogen article:nth-child(even) .foto{order:2}
-  .foto::before{inset:-7px -7px 0}
-  .foto svg{width:56px;height:56px;margin-left:-28px;bottom:-24px;padding:14px}
-  .woord{padding-top:0}
   .film{border-radius:20px;margin-top:26px}.film button{padding:0 0 14px 14px;gap:12px;font-size:1.05rem}
   .film button>span:first-child{width:50px;height:50px;box-shadow:0 0 0 1.5px var(--goud)}
   .trio{grid-template-columns:1fr 1fr;gap:18px;margin-top:32px}
