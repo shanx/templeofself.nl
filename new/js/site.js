@@ -7,11 +7,6 @@ const FORMULIER = 'https://script.google.com/macros/s/AKfycbwHfXmCius8pLBljWaZ45
 {
   const $ = id => document.getElementById(id);
 
-  // Laadfouten van het 3D-model zichtbaar maken in plaats van stil te blijven hangen.
-  const fout = m => { if (!window.__web && !/WebAssembly/.test(m)) { $('statustekst').textContent = '3D lukt hier niet, dit is een stilstaand beeld'; $('spoor').parentElement.hidden = true; console.error(m); } };
-  addEventListener('error', e => { if (e.message) fout(e.message); else if (e.target?.src?.includes('sesam')) fout('sesam.js niet geladen'); }, true);
-  addEventListener('unhandledrejection', e => fout(String(e.reason?.message || e.reason)));
-
   // Crowdfunding: een rij bogen als voortgangsbalk. Het lopende doel en het bedrag per boog staan in index.html (data-tot en data-per).
   $('opgehaald').textContent = OPGEHAALD.toLocaleString('nl-NL');
   $('gevers').textContent = GEVERS;
@@ -24,16 +19,6 @@ const FORMULIER = 'https://script.google.com/macros/s/AKfycbwHfXmCius8pLBljWaZ45
     const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); bogen.classList.remove('wacht'); } }, { threshold: .4 });
     io.observe(bogen);
   }
-
-  // Film: pas laden na een klik
-  const speler = $('filmspeler'), film = $('filmvideo');
-  const filmStop = (a, b) => { speler.classList.remove('speelt'); film.controls = false; $('filmtekst').textContent = a; $('filmklein').textContent = b; };
-  $('filmknop').addEventListener('click', () => {
-    speler.classList.add('speelt'); film.controls = true;
-    film.play().catch(() => filmStop('Afspelen lukt hier niet', 'Probeer het in een andere browser'));
-    film.focus({ preventScroll: true });
-  });
-  film.addEventListener('ended', () => filmStop('Nog een keer', '30 seconden, zonder geluid'));
 
   // Interview met David: op templeofself.nl speelt YouTube in de pagina zelf, pas na een klik. Elders (zoals in de voorbeeldversie) opent YouTube in een nieuw tabblad.
   const interview = $('interview');

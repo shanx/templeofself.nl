@@ -13,7 +13,7 @@
 <meta property="og:locale" content="nl_NL">
 <meta property="og:site_name" content="Temple of Self">
 <meta property="og:title" content="Een nieuwe Tempel op Ruigoord">
-<meta property="og:description" content="In de zomer helemaal open, in de winter warm en stil. Open de Tempel in 3D, bekijk de film en bouw mee.">
+<meta property="og:description" content="Een nieuwe Tempel op Ruigoord, voor het hele jaar. Bekijk de film en bouw mee.">
 <meta property="og:url" content="https://templeofself.nl/new/">
 <meta property="og:image" content="https://templeofself.nl/new/img/delen.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -23,58 +23,33 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;1,500&family=Jost:wght@400;500&display=swap">
-<link rel="stylesheet" href="css/site.css?v=d606652c">
+<link rel="stylesheet" href="css/site.css?v=0b7779f5">
 </head>
 <body>
 <div class="paneel">
 
-<!-- ===== KOP ===== -->
-<header class="wrap kop">
-  <nav class="menu links" aria-label="Hoofdmenu"><a href="#tempel">De Tempel</a><a href="#film">De film</a><a href="#geschiedenis">Geschiedenis</a></nav>
-  <a class="logo" href="#top" aria-label="Temple of Self, naar boven"><img src="img/logo.svg" alt="Temple of Self" width="585" height="197"></a>
-  <div class="menu rechts"><a href="#sparen">Crowdfunding</a><a href="#doemee">Doe mee</a><a class="knop klein" href="https://whydonate.com/fundraising/new-temple-for-ruigoord" target="_blank" rel="noopener">Doneer</a></div>
-</header>
+<!-- ===== BOVENKANT: de film van de Tempel loopt achter logo, menu en knoppen door ===== -->
+<div class="held" id="top">
+  <picture class="heldbeeld"><source media="(max-width:700px)" srcset="img/kop_staand.jpg"><img src="img/kop_liggend.jpg" alt="Render: de nieuwe Tempel tussen riet en water op Ruigoord, bij zonsondergang" width="1920" height="1080" fetchpriority="high"></picture>
+  <video id="kopfilm" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-liggend="film/kop_liggend" data-staand="film/kop_staand"></video>
+  <header class="wrap kop">
+    <nav class="menu links" aria-label="Hoofdmenu"><a href="#tempel">De Tempel</a><a href="#geschiedenis">Geschiedenis</a></nav>
+    <a class="logo" href="#top" aria-label="Temple of Self, naar boven"><img src="img/logo_canvas.svg" alt="Temple of Self" width="585" height="197"></a>
+    <div class="menu rechts"><a href="#sparen">Crowdfunding</a><a href="#doemee">Doe mee</a><a class="knop klein" href="https://whydonate.com/fundraising/new-temple-for-ruigoord" target="_blank" rel="noopener">Doneer</a></div>
+  </header>
+  <button class="bekijk" id="bekijk" type="button" aria-haspopup="dialog"><span class="rond" aria-hidden="true"><svg width="18" height="20" viewBox="0 0 12 14"><path d="M1 1L11 7L1 13Z" fill="currentColor"/></svg></span><span>Bekijk de 3D animatie <small>Ontwerp nieuwe Tempel</small></span></button>
+</div>
 
-<main id="top">
-<!-- ===== OPENING: SESAM ===== -->
-<section class="wrap opening">
-  <div class="podium">
-    <div class="ring" aria-hidden="true"></div>
-    <div class="boog" id="boog">
-      <picture><source media="(max-width:700px)" srcset="img/poster_mobiel.jpg"><img src="img/poster.jpg" alt="De nieuwe Tempel op stil water in het avondlicht" width="1600" height="900" fetchpriority="high"></picture>
-      <canvas id="scene" tabindex="0" aria-label="3D-model van de nieuwe Tempel. Sleep of gebruik de pijltjestoetsen om rond te kijken."></canvas>
-      <div class="status" id="status" aria-live="polite"><span id="statustekst">Tempel laden</span><span class="spoor"><i id="spoor"></i></span></div>
-    </div>
-  </div>
-  <div class="knoppen">
-    <button class="knop" id="sesam" type="button" aria-pressed="false" disabled>
-      <svg class="sleutel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="7.5" cy="12" r="3.6"/><path d="M11.1 12H21M17.5 12v3M20 12v2.2"/></svg>
-      <span id="sesamtekst">Sesam open u</span>
-    </button>
-    <a class="knop goud crowd" id="crowd" href="https://whydonate.com/fundraising/new-temple-for-ruigoord" target="_blank" rel="noopener">Sesam crowdfund nu</a>
-  </div>
-  <div class="onderboog"><p class="bijschrift">Sleep om eromheen te kijken</p><p class="crowdtekst" id="crowdtekst">Help mee, dan gaat hij straks echt open.</p></div>
-</section>
-
+<main>
 <!-- ===== DE NIEUWE TEMPEL ===== -->
 <section class="wrap sec" id="tempel">
   <div class="kopregel">
     <h1>Een nieuwe Tempel voor het hele jaar</h1>
     <p class="zacht">Op Ruigoord staat al 10 jaar de Temple of Self. Dit open houten gebouw wordt met name gebruikt als een plek voor verstilling, verwondering en verbinding tijdens Landjuweel, het jaarlijkse zomerfestival en hoogtepunt in het dorp. We willen de huidige structuur gaan vervangen voor een bouw- en kunstwerk dat het hele jaar door gebruikt kan worden en nog minimaal 3 generaties Ruigoord weer en wind kan doorstaan.</p>
   </div>
-  <div class="trio">
-    <figure><div class="beeld boogvorm"><img src="img/ontwerp_open.jpg" alt="Render: de nieuwe Tempel in het riet, met alle puien en ramen omhoog geklapt" width="840" height="1020" loading="lazy"></div><figcaption>In de zomer kan hij helemaal open zoals de huidige Tempel.</figcaption></figure>
-    <figure><div class="beeld boogvorm"><img src="img/ontwerp_winter.jpg" alt="Render: de nieuwe Tempel in de winter, dicht en van binnen warm verlicht, met sneeuw op het dak en spiegeling in het water" width="1000" height="1250" loading="lazy"></div><figcaption>In de winter is het binnen warm en stil. Zo is er het hele jaar door plek voor meditatie, dans en workshops.</figcaption></figure>
-    <figure><div class="beeld boogvorm"><img src="img/ontwerp_zaal.jpg" alt="Render: de hele begane grond als open zaal, met een stervormig gelegde houten vloer, links de wenteltrap en rondom open naar het riet" width="1000" height="1250" loading="lazy"></div><figcaption>De balken beneden verdwijnen, daarmee wordt de begane grond een open zaal.</figcaption></figure>
-  </div>
-</section>
-
-<!-- ===== FILM ===== -->
-<section class="wrap sec" id="film">
-  <h2 class="midden">De Tempel <em>in zijn habitat</em></h2>
-  <div class="film" id="filmspeler">
-    <video id="filmvideo" src="film/tempel_v5_1080p.mp4" poster="img/film.jpg" preload="none" playsinline muted aria-label="Film over de nieuwe Tempel op Ruigoord, 30 seconden, zonder geluid"></video>
-    <button id="filmknop" type="button"><span aria-hidden="true"><svg width="18" height="20" viewBox="0 0 12 14" style="margin-left:4px"><path d="M1 1L11 7L1 13Z" fill="currentColor"/></svg></span><span><span id="filmtekst">Bekijk de film</span><small id="filmklein">30 seconden, zonder geluid</small></span></button>
+  <div class="duo">
+    <figure><div class="beeld"><img src="img/ontwerp_open_midden.jpg" alt="Render: de nieuwe Tempel tussen riet en water, met alle puien en ramen omhoog geklapt" width="1400" height="1200" loading="lazy"></div><figcaption>In de zomer kan hij helemaal open zoals de huidige Tempel.</figcaption></figure>
+    <figure><div class="beeld"><img src="img/ontwerp_winter.jpg" alt="Render: de nieuwe Tempel in de winter, dicht en van binnen warm verlicht, met sneeuw op het dak en spiegeling in het water" width="1000" height="1250" loading="lazy"></div><figcaption>In de winter is het binnen warm en stil. Zo is er het hele jaar door plek voor meditatie, dans en workshops.</figcaption></figure>
   </div>
 </section>
 
@@ -185,14 +160,17 @@
 <!-- ===== SLOT ===== -->
 <footer class="slot">
   <img src="img/logo_canvas.svg" alt="Temple of Self" width="585" height="197" loading="lazy">
-  <h2>Help mee, <em>dan gaat hij straks echt open</em></h2>
-  <div class="knoppen"><a class="knop goud" href="https://whydonate.com/fundraising/new-temple-for-ruigoord" target="_blank" rel="noopener">Sesam crowdfund nu</a><a class="link" href="#doemee">Doe meer dan doneren</a></div>
+  <div class="knoppen"><a class="knop goud" href="https://whydonate.com/fundraising/new-temple-for-ruigoord" target="_blank" rel="noopener">Doneer</a><a class="link" href="#doemee">Doe meer dan doneren</a></div>
   <small>Temple of Self, Ruigoord</small>
 </footer>
 </div>
 
-<script src="js/site.js?v=45c269e4"></script>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
-<script type="module" src="js/sesam.js?v=8e54ee6e"></script>
+<!-- ===== ANIMATIE GROOT, opent met de knop bovenin ===== -->
+<dialog class="bios" id="bios" aria-label="3D animatie van de nieuwe Tempel">
+  <video id="biosfilm" controls muted playsinline preload="none" aria-label="3D animatie van het ontwerp van de nieuwe Tempel op Ruigoord"></video>
+  <button class="dicht" id="biosdicht" type="button" aria-label="Sluit de animatie"><svg viewBox="0 0 16 16" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
+</dialog>
+<script src="js/site.js?v=c7ee436e"></script>
+<script src="js/kopfilm.js?v=b62d7f1e"></script>
 </body>
 </html>

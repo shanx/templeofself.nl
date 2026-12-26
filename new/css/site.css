@@ -25,7 +25,6 @@ figure{margin:0}
 figcaption{margin-top:12px;font-size:.88rem;line-height:1.45;color:var(--zacht)}
 .beeld{overflow:hidden;background:#D9CCB4}
 .beeld img{width:100%;height:100%;object-fit:cover}
-.boogvorm{aspect-ratio:4/5;border-radius:999px 999px 20px 20px}
 
 /* knoppen */
 .knop{--ring:var(--linnen);display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;border:0;border-radius:999px;background:var(--hout);color:var(--kaart);font:500 17px/1.2 var(--f-tekst);text-align:center;text-decoration:none;cursor:pointer;padding:14px 28px;
@@ -35,7 +34,6 @@ figcaption{margin-top:12px;font-size:.88rem;line-height:1.45;color:var(--zacht)}
 .knop.klein{min-height:44px;font-size:15.5px;padding:11px 22px}
 .knop.goud{background:var(--goud);color:var(--goud-tekst);box-shadow:0 0 0 2px var(--ring),0 0 0 3.5px var(--goud),0 12px 30px -6px rgba(195,154,78,.7)}
 .knop.goud:hover{background:var(--goud2)}
-.sleutel{width:18px;height:18px;flex:none}
 .link{font-weight:500;color:var(--hout);text-decoration:none;border-bottom:1px solid rgba(90,63,44,.35);padding:8px 0}
 .link:hover{border-color:currentColor}
 :is(a,button,input,textarea):focus-visible{outline:2px solid var(--hout);outline-offset:4px}
@@ -49,47 +47,45 @@ figcaption{margin-top:12px;font-size:.88rem;line-height:1.45;color:var(--zacht)}
 .menu.rechts{justify-content:flex-end;align-items:center}
 .menu.rechts .knop{color:var(--kaart);padding:11px 22px}
 
-/* opening: Sesam v5 */
-.opening{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:26px}
-.podium,.boog{--boog:clamp(160px,30vw,420px)}
-.podium{position:relative;width:100%;margin-top:14px}
-.ring{position:absolute;inset:-12px -12px 0;border:1.5px solid var(--goud);border-bottom:0;border-radius:var(--boog) var(--boog) 0 0;pointer-events:none}
-.boog{position:relative;width:100%;height:clamp(340px,calc(100svh - 400px),630px);border-radius:var(--boog) var(--boog) 0 0;overflow:hidden;background:#C9A397}
-.boog img,.boog canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.boog img{object-fit:cover;transition:opacity .9s ease}
-.boog canvas{opacity:0;transition:opacity .9s ease;touch-action:pan-y;cursor:grab;outline:none}
-.boog canvas:active{cursor:grabbing}
-.boog canvas:focus-visible{box-shadow:inset 0 0 0 3px var(--hout)}
-.boog.levend canvas{opacity:1}.boog.levend img{opacity:0}
-.status{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;max-width:92%;padding:6px 14px;border-radius:999px;background:rgba(251,248,242,.86);color:var(--zacht);font-size:.84rem;transition:opacity .6s ease;pointer-events:none}
-.status .spoor{flex:none;width:90px;height:3px;border-radius:2px;background:#E4D8C3;overflow:hidden}
-.status .spoor i{display:block;height:100%;width:0;background:var(--goud);transition:width .3s}
-.status.weg{opacity:0}
+/* bovenkant: film achter logo, menu en knoppen; de ronde hoeken komen van .paneel */
+.held{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;min-height:clamp(440px,72svh,780px);overflow:hidden;border-radius:40px 40px 0 0;background:#4A3A3C;color:var(--canvas)}
+.held::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(38,22,34,.50) 0,rgba(38,22,34,.34) 130px,rgba(38,22,34,0) 290px),linear-gradient(0deg,rgba(24,17,14,.55) 0,rgba(24,17,14,.24) 110px,rgba(24,17,14,0) 220px)}
+.heldbeeld{position:absolute;inset:0;z-index:-3}
+.heldbeeld img,#kopfilm{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;z-index:-3}
+#kopfilm{z-index:-2;opacity:0;transition:opacity .8s ease}
+#kopfilm.loopt{opacity:1}
+.held .menu a:not(.knop){color:var(--canvas);text-shadow:0 1px 10px rgba(30,16,26,.55)}
+.held .menu a:not(.knop):hover{color:#fff}
+.held .logo img{filter:drop-shadow(0 2px 14px rgba(30,16,26,.38))}
+.held .knop{--ring:rgba(247,243,234,.9)}
+.held :is(a,button):focus-visible{outline-color:var(--canvas)}
+.bekijk{position:absolute;right:36px;bottom:32px;display:flex;align-items:center;gap:20px;padding:0;border:0;background:none;color:var(--kaart);font:500 1.4rem/1.3 var(--f-kop);text-align:left;text-shadow:0 1px 10px rgba(24,17,14,.75);cursor:pointer}
+.bekijk .rond{flex:none;display:grid;place-items:center;width:68px;height:68px;border-radius:50%;background:var(--kaart);color:var(--hout);box-shadow:0 0 0 1.5px var(--goud),0 0 0 8px rgba(251,248,242,.2);transition:box-shadow .25s ease}
+.bekijk .rond svg{margin-left:4px}
+.bekijk:hover .rond{box-shadow:0 0 0 1.5px var(--goud),0 0 0 12px rgba(251,248,242,.28)}
+.bekijk>span:last-child{white-space:nowrap}
+.bekijk small{display:block;margin-top:2px;font:400 1rem/1.4 var(--f-tekst)}
+.bekijk:focus-visible{outline-offset:12px;border-radius:40px}
+/* animatie groot in beeld */
+.bios{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#17100E;overflow:hidden}
+.bios::backdrop{background:#17100E}
+.bios video{display:block;width:100%;height:100%;object-fit:contain}
+.dicht{position:absolute;top:18px;right:18px;display:grid;place-items:center;width:48px;height:48px;border:1px solid rgba(239,230,211,.55);border-radius:50%;background:rgba(30,20,18,.6);color:var(--canvas);cursor:pointer}
+.dicht:hover{background:rgba(30,20,18,.9)}.dicht:focus-visible{outline-color:var(--canvas)}
 .knoppen{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:18px 26px;margin-top:26px}
-.crowd{display:none}
-.crowd.zichtbaar{display:inline-flex;animation:verschijn .9s ease both,gloed 2.6s ease-in-out 1.2s 2}
-.onderboog{display:grid;margin:14px 0 0;font-size:.9rem;color:var(--zacht)}
-.onderboog p{grid-area:1/1;margin:0;transition:opacity .6s ease}
-.onderboog .crowdtekst{opacity:0;visibility:hidden}
-.onderboog .crowdtekst.zichtbaar{opacity:1;visibility:visible}
-.onderboog:has(.zichtbaar) .bijschrift{opacity:0}
-@keyframes verschijn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-@keyframes gloed{50%{box-shadow:0 0 0 2px var(--ring),0 0 0 3.5px var(--goud),0 0 42px 6px rgba(195,154,78,.6)}}
 
 /* film */
 .film{position:relative;margin-top:40px;aspect-ratio:16/9;border-radius:32px;overflow:hidden;background:#6B5A5E;box-shadow:0 40px 80px -50px rgba(46,30,20,.65)}
-.film video{display:block;width:100%;height:100%;object-fit:cover}
 .film :is(button,.start){position:absolute;inset:0;width:100%;display:flex;align-items:flex-end;gap:16px;padding:0 0 32px 36px;border:0;cursor:pointer;text-align:left;color:var(--kaart);font:500 1.2rem/1.3 var(--f-kop);background:linear-gradient(200deg,rgba(30,20,12,0) 50%,rgba(30,20,12,.55));transition:opacity .5s ease}
 .film :is(button,.start)>span:first-child{flex:none;display:grid;place-items:center;width:68px;height:68px;border-radius:50%;background:var(--kaart);color:var(--hout);box-shadow:0 0 0 1.5px var(--goud),0 0 0 8px rgba(251,248,242,.2)}
 .film small{display:block;font:400 .92rem/1.4 var(--f-tekst)}
 .film :is(button,.start):focus-visible{outline-color:var(--kaart);outline-offset:-8px;border-radius:32px}
-.film.speelt button{opacity:0;pointer-events:none}
 
 /* ontwerp */
 .kopregel{display:grid;grid-template-columns:5fr 6fr;gap:24px 64px;align-items:start}
 .kopregel p:last-child{margin:0}
-.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:48px;text-align:center}
-.trio figure:nth-child(2){margin-top:44px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:28px 64px;margin-top:48px}
+.duo .beeld{aspect-ratio:7/6;border-radius:28px}
 
 /* wie we zijn */
 .nu{display:grid;grid-template-columns:7fr 5fr;gap:24px 56px;align-items:center}
@@ -103,7 +99,6 @@ figcaption{margin-top:12px;font-size:.88rem;line-height:1.45;color:var(--zacht)}
 .interview{display:grid;grid-template-columns:5fr 6fr;gap:28px 64px;align-items:center;margin:clamp(44px,6vw,72px) 0 clamp(52px,7vw,84px)}
 .interview blockquote{margin:0}
 .interview blockquote p{margin:0;font:italic 500 clamp(1.6rem,2.9vw,2.15rem)/1.32 var(--f-kop);letter-spacing:-.01em;text-wrap:balance}
-.interview blockquote p::before{content:"";display:block;width:44px;height:52px;margin-bottom:22px;border:1.5px solid var(--goud);border-bottom:0;border-radius:999px 999px 0 0}
 .interview blockquote footer{margin-top:18px;max-width:26em;font-size:.95rem;line-height:1.5;color:var(--zacht)}
 .interview .film{margin-top:0;border-radius:28px}
 .interview .film img,.interview .film iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
@@ -172,7 +167,7 @@ form [role=status]{margin:0;color:var(--hout)}
 /* slot */
 .slot{margin-top:clamp(80px,10vw,130px);padding:clamp(56px,8vw,96px) 20px 36px;text-align:center;color:#D8CCB8;background:radial-gradient(90% 80% at 50% 0,rgba(195,154,78,.28),rgba(195,154,78,0) 65%),var(--nacht)}
 .slot img{width:min(440px,78vw);height:auto;margin:0 auto}
-.slot h2{color:var(--kaart);margin:44px 0 28px}
+.slot .knoppen{margin-top:44px}
 .slot .knop{--ring:var(--nacht)}
 .slot .link{color:#F4E6C8;border-color:rgba(244,230,200,.4)}
 .slot :focus-visible{outline-color:#F4E6C8}
@@ -183,7 +178,6 @@ form [role=status]{margin:0;color:var(--hout)}
   .kop{grid-template-columns:1fr 1fr;gap:8px 28px}
   .kop .logo{grid-area:1/1/2/-1;justify-self:center}
   .menu.links{grid-area:2/1}.menu.rechts{grid-area:2/2}
-  .boog{height:clamp(340px,calc(100svh - 454px),630px)}
 }
 @media (max-width:960px){
   .kop{grid-template-columns:1fr auto;gap:6px 16px}
@@ -198,18 +192,14 @@ form [role=status]{margin:0;color:var(--hout)}
 @media (max-width:700px){
   body{font-size:17px}
   .paneel{margin:8px;border-radius:28px}
+  .held{border-radius:28px 28px 0 0;min-height:clamp(420px,64svh,560px)}.bekijk{right:auto;left:20px;max-width:calc(100% - 40px);bottom:22px;gap:16px;font-size:1.3rem}.bekijk .rond{width:54px;height:54px;box-shadow:0 0 0 1.5px var(--goud),0 0 0 6px rgba(251,248,242,.2)}
   .wrap{width:calc(100% - 32px)}
-  .podium,.boog{--boog:46vw}
-  .boog{height:auto;aspect-ratio:4/5}
-  .ring{inset:-8px -8px 0}
   .kop .logo img{width:min(336px,100%)}
   .menu a{font-size:15.5px}
   .film{border-radius:20px;margin-top:26px}.film :is(button,.start){padding:0 0 14px 14px;gap:12px;font-size:1.05rem}
   .film :is(button,.start)>span:first-child{width:50px;height:50px;box-shadow:0 0 0 1.5px var(--goud)}
   .interview .film{border-radius:20px}.interview .start{padding:0 0 14px 14px}
-  .trio{grid-template-columns:1fr 1fr;gap:18px;margin-top:32px}
-  .trio figure:nth-child(3){grid-column:1/-1}.trio figure:nth-child(3) .beeld{aspect-ratio:3/2;border-radius:20px}
-  .trio figure:nth-child(2){margin-top:28px}
+  .duo{gap:16px;margin-top:32px}.duo .beeld{aspect-ratio:1;border-radius:20px}
   .zomernacht .beeld{aspect-ratio:4/3}.zomernacht img{object-position:72% 50%}
   .jaren{gap:26px 16px}
   .rij{grid-template-columns:1fr}

@@ -1,0 +1,31 @@
+// Film achter de bovenkant: een lus van 36 seconden zonder zichtbare naad. De knop opent dezelfde film groot in beeld.
+{
+  const $ = id => document.getElementById(id), film = $('kopfilm'), bios = $('bios'), groot = $('biosfilm');
+  // Bij 'minder beweging' of databesparing blijft het stilstaande beeld staan
+  const stil = matchMedia('(prefers-reduced-motion:reduce)').matches || !!navigator.connection?.saveData;
+  let inBeeld = true;
+
+  const bron = () => (matchMedia('(max-width:700px)').matches ? film.dataset.staand : film.dataset.liggend) + '.mp4';
+  const speel = () => {
+    if (stil || !inBeeld || bios.open) return;
+    if (!film.src) film.src = bron();
+    film.play().then(() => film.classList.add('loopt')).catch(() => {});
+  };
+  film.addEventListener('error', () => film.classList.remove('loopt'));
+
+  // Stilzetten als de bovenkant uit beeld is
+  if ('IntersectionObserver' in window) new IntersectionObserver(es => { inBeeld = es[es.length - 1].isIntersecting; inBeeld ? speel() : film.pause(); }, { threshold: .05 }).observe($('top'));
+  speel();
+
+  $('bekijk').addEventListener('click', () => {
+    film.pause();
+    if (!groot.src) groot.src = bron();
+    if (groot.readyState) groot.currentTime = 0;
+    document.documentElement.style.overflow = 'hidden';
+    bios.showModal();
+    groot.play().catch(() => {});
+    groot.focus({ preventScroll: true });
+  });
+  $('biosdicht').addEventListener('click', () => bios.close());
+  bios.addEventListener('close', () => { groot.pause(); document.documentElement.style.overflow = ''; speel(); });
+}
