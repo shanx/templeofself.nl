@@ -3,6 +3,7 @@
   --achter:#E3D8C5; --linnen:#F7F3EA; --kaart:#FBF8F2; --eik:#EFE6D6; --lijn:#D9CCB4; --pil:#CDBFA6;
   --tekst:#2F2A24; --zacht:#5E554A; --hout:#5A3F2C; --hout2:#46301F; --goud:#C39A4E; --goud2:#B58B40; --goud-tekst:#2A1C10;
   --nacht:#1F1A1C; --canvas:#EFE6D3;
+  --rond:40px; --gat:16px;
   --f-kop:'Lora',Georgia,serif; --f-tekst:'Jost',system-ui,-apple-system,'Segoe UI',sans-serif;
   color-scheme:light;
 }
@@ -12,9 +13,13 @@ body{margin:0;background:var(--achter);color:var(--tekst);font:400 18px/1.7 var(
 img{display:block;max-width:100%}
 p{margin:0 0 1em}
 a{color:inherit}
-.paneel{margin:16px;border-radius:40px;overflow:hidden;background:linear-gradient(180deg,#F5EFE3 0,#F1E9DB 30%,#EDE4D3 65%,#E9DFCB 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.7)}
+.paneel{margin:var(--gat)}
 .wrap{width:min(1120px,calc(100% - 40px));margin-inline:auto}
 .sec{padding-top:clamp(72px,9vw,120px)}
+/* elke sectie is een los afgerond paneel; de film bovenin en "Een nieuwe Tempel" vormen samen het eerste */
+main>.sec{width:auto;margin:var(--gat) 0 0;padding:clamp(56px,7vw,100px) max(28px,calc((100% - 1120px)/2));border-radius:var(--rond);background:#F8F4EB}
+main>#tempel{margin-top:0;border-radius:0 0 var(--rond) var(--rond)}
+main>.nu,main>.doe{background:var(--eik)}
 .midden{text-align:center}
 .zacht{color:var(--zacht)}
 h1,h2,h3{font-family:var(--f-kop);font-weight:500;margin:0;letter-spacing:-.01em;text-wrap:balance}
@@ -49,7 +54,7 @@ figcaption{margin-top:12px;font-size:.88rem;line-height:1.45;color:var(--zacht)}
 .menu.rechts .knop{color:var(--kaart);padding:11px 22px}
 
 /* bovenkant: film achter logo, menu en knoppen; de ronde hoeken komen van .paneel */
-.held{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;min-height:clamp(440px,72svh,780px);overflow:hidden;border-radius:40px 40px 0 0;background:#4A3A3C;color:var(--canvas)}
+.held{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;min-height:clamp(440px,72svh,780px);overflow:hidden;border-radius:var(--rond) var(--rond) 0 0;background:#4A3A3C;color:var(--canvas)}
 .held::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(38,22,34,.50) 0,rgba(38,22,34,.34) 130px,rgba(38,22,34,0) 290px),linear-gradient(0deg,rgba(24,17,14,.55) 0,rgba(24,17,14,.24) 110px,rgba(24,17,14,0) 220px)}
 .heldbeeld{position:absolute;inset:0;z-index:-3}
 .heldbeeld img,#kopfilm{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;z-index:-3}
@@ -92,9 +97,9 @@ figcaption{margin-top:12px;font-size:.88rem;line-height:1.45;color:var(--zacht)}
 .nu{display:grid;grid-template-columns:7fr 5fr;gap:24px 56px;align-items:center}
 .nu .beeld{aspect-ratio:16/11;border-radius:28px}
 .nu .beeld img{object-position:40% 50%}
-.zomernacht{margin-top:clamp(56px,7vw,88px)}
+.zomernacht{position:relative;margin-top:var(--gat);border-radius:var(--rond);overflow:hidden}
 .zomernacht .beeld{aspect-ratio:26/9}
-.zomernacht figcaption{text-align:center}
+.zomernacht figcaption{position:absolute;inset:auto 0 0;margin:0;padding:56px 24px 18px;text-align:center;color:var(--canvas);background:linear-gradient(0deg,rgba(24,17,14,.72),rgba(24,17,14,0))}
 
 /* geschiedenis */
 .interview{display:grid;grid-template-columns:5fr 6fr;gap:28px 64px;align-items:center;margin:clamp(44px,6vw,72px) 0 clamp(52px,7vw,84px)}
@@ -115,7 +120,6 @@ figcaption{margin-top:12px;font-size:.88rem;line-height:1.45;color:var(--zacht)}
 .kosmisch{font-family:var(--f-kop);font-style:italic}
 
 /* crowdfunding */
-.sparen{background:var(--kaart);border-radius:36px;padding:clamp(26px,5vw,60px);box-shadow:0 30px 60px -40px rgba(90,63,44,.45)}
 .sparen .kopregel{align-items:end}
 .bedrag{font:500 clamp(3.4rem,9vw,6.2rem)/1 var(--f-kop);letter-spacing:-.02em;font-variant-numeric:lining-nums}
 .bedrag+p{margin:10px 0 0;color:var(--zacht)}
@@ -164,7 +168,7 @@ fieldset{border:0;margin:0;padding:0}
 form [role=status]{margin:0;color:var(--hout)}
 
 /* slot */
-.slot{margin-top:clamp(80px,10vw,130px);padding:clamp(56px,8vw,96px) 20px 36px;text-align:center;color:#D8CCB8;background:radial-gradient(90% 80% at 50% 0,rgba(195,154,78,.28),rgba(195,154,78,0) 65%),var(--nacht)}
+.slot{margin-top:var(--gat);border-radius:var(--rond);padding:clamp(56px,8vw,96px) 20px 36px;text-align:center;color:#D8CCB8;background:radial-gradient(90% 80% at 50% 0,rgba(195,154,78,.28),rgba(195,154,78,0) 65%),var(--nacht)}
 .slot img{width:min(440px,78vw);height:auto;margin:0 auto}
 .slot .knoppen{margin-top:44px}
 .slot .knop{--ring:var(--nacht)}
@@ -190,8 +194,9 @@ form [role=status]{margin:0;color:var(--hout)}
 }
 @media (max-width:700px){
   body{font-size:17px}
-  .paneel{margin:8px;border-radius:28px}
-  .held{border-radius:28px 28px 0 0;min-height:clamp(420px,64svh,560px)}.bekijk{right:auto;left:20px;max-width:calc(100% - 40px);bottom:22px;gap:16px;font-size:clamp(1.12rem,5.7vw,1.3rem)}.bekijk .rond{width:54px;height:54px;box-shadow:0 0 0 1.5px var(--goud),0 0 0 6px rgba(251,248,242,.2)}
+  :root{--rond:28px;--gat:8px}
+  main>.sec{padding-inline:20px}
+  .held{min-height:clamp(420px,64svh,560px)}.bekijk{right:auto;left:20px;max-width:calc(100% - 40px);bottom:22px;gap:16px;font-size:clamp(1.12rem,5.7vw,1.3rem)}.bekijk .rond{width:54px;height:54px;box-shadow:0 0 0 1.5px var(--goud),0 0 0 6px rgba(251,248,242,.2)}
   .wrap{width:calc(100% - 32px)}
   .kop .logo img{width:clamp(180px,61vw,260px)}
   .menu a{font-size:15.5px}
@@ -202,7 +207,7 @@ form [role=status]{margin:0;color:var(--hout)}
   .zomernacht .beeld{aspect-ratio:4/3}.zomernacht img{object-position:72% 50%}
   .jaren{gap:26px 16px}
   .rij{grid-template-columns:1fr}
-  .sparen,form{border-radius:24px}
+  form{border-radius:24px}
   .doelen{--rand:14px;margin-top:30px}
   .doelen li{grid-template-columns:30px 1fr;gap:14px 16px;padding-block:22px;border-radius:20px}
   .doelen li:not(:last-child)::after{top:58px;bottom:-24px}
