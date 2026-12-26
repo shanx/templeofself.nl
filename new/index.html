@@ -23,7 +23,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;1,500&family=Jost:wght@400;500&display=swap">
-<link rel="stylesheet" href="css/site.css?v=65ad7691">
+<link rel="stylesheet" href="css/site.css?v=846fd44c">
 </head>
 <body>
 <div class="paneel">
@@ -33,7 +33,7 @@
   <picture class="heldbeeld"><source media="(max-width:700px) and (orientation:portrait)" srcset="img/kop_staand.jpg"><img src="img/kop_liggend.jpg" alt="Render: de nieuwe Tempel tussen riet en water op Ruigoord, bij zonsondergang" width="1920" height="1080" fetchpriority="high"></picture>
   <video id="kopfilm" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-liggend="film/kop_liggend" data-staand="film/kop_staand"></video>
   <header class="wrap kop">
-    <nav class="menu links" aria-label="Hoofdmenu"><a href="#tempel">De Tempel</a><a href="#geschiedenis">Geschiedenis</a><a class="smal" href="#doemee">Doe mee</a></nav>
+    <nav class="menu links" aria-label="Hoofdmenu"><a href="#tempel">De Tempel</a><a href="#tijdlijn">Geschiedenis</a><a class="smal" href="#doemee">Doe mee</a></nav>
     <a class="logo" href="#top" aria-label="Temple of Self, naar boven"><img src="img/logo_canvas.svg" alt="Temple of Self" width="585" height="197"></a>
     <div class="menu rechts"><a href="#sparen">Crowdfunding</a><a href="#doemee">Doe mee</a></div>
   </header>
@@ -53,18 +53,15 @@
   </div>
 </section>
 
-<!-- ===== WIE WE ZIJN ===== -->
-<section class="wrap sec nu">
+<!-- ===== WIE WE ZIJN EN GESCHIEDENIS, samen een paneel ===== -->
+<section class="wrap sec" id="geschiedenis">
+  <div class="nu">
   <figure><div class="beeld"><img src="img/tempel_nu_dag.jpg" alt="De huidige Tempel overdag: een open houten bouwwerk met wit doek, waar mensen op strobalen bij elkaar zitten" width="1600" height="824" loading="lazy"></div><figcaption>De huidige Tempel, Landjuweel 2026</figcaption></figure>
   <div>
     <h2>De Temple of Self</h2>
     <p class="zacht">‘De Tempel’ is een plek voor de spirituele dingen in het dorp. Een stilteplek waar mensen zich even kunnen terugtrekken: een thuis voor reflectie, persoonlijke groei en ontmoeting. Van meditatie en yoga tot kunst en dans, met een gezonde dosis glitter.</p>
   </div>
-</section>
-<figure class="zomernacht"><div class="beeld"><img src="img/tempel_nu_nacht.jpg" alt="De Tempel bij nacht met lampjes en dansende mensen, op de achtergrond een verlicht zeeschip in de haven" width="1800" height="624" loading="lazy"></div><figcaption>Zomernacht op Landjuweel</figcaption></figure>
-
-<!-- ===== GESCHIEDENIS ===== -->
-<section class="wrap sec" id="geschiedenis">
+  </div>
   <div class="kopregel">
     <h2>Een wonderlijke geschiedenis</h2>
     <div class="zacht">
@@ -85,7 +82,7 @@
       <p class="meteen"><a class="link" href="https://www.youtube.com/watch?v=j-xWVKpoL-8&amp;t=250s" data-vanaf="250" target="_blank" rel="noopener">Meteen naar het stuk over de Tempel (4:10)</a></p>
     </div>
   </div>
-  <ol class="jaren">
+  <ol class="jaren" id="tijdlijn">
     <li><div class="beeld schets"><img src="img/geschiedenis_2010.jpg" alt="Pentekening van een stiltecentrum op palen, door David Frank" width="1040" height="549" loading="lazy"></div><b>2010</b><span>Ontwerp stiltecentrum door David Frank</span></li>
     <li><div class="beeld"><img src="img/geschiedenis_2016.jpg" alt="De Tempel in een droog Spaans landschap, met een grote groep mensen ervoor" width="555" height="370" loading="lazy"></div><b>2016</b><span>De Tempel op Nowhere Festival in Spanje. Foto: Jan Willem Groen</span></li>
     <li><div class="beeld"><img src="img/geschiedenis_2019.jpg" alt="De Tempel op Ruigoord, tussen riet en geel bloeiend koolzaad" width="790" height="504" loading="lazy"></div><b>2019</b><span>De Tempel op Ruigoord</span></li>
@@ -93,11 +90,13 @@
   </ol>
 </section>
 
+<figure class="zomernacht"><div class="beeld"><img src="img/tempel_nu_nacht.jpg" alt="De Tempel bij nacht met lampjes en dansende mensen, op de achtergrond een verlicht zeeschip in de haven" width="1800" height="624" loading="lazy"></div><figcaption>Zomernacht op Landjuweel</figcaption></figure>
+
 <!-- ===== CROWDFUNDING ===== (bedragen en fases pas je hieronder aan) -->
 <section class="wrap sec" id="sparen">
   <div class="sparen">
     <div class="kopregel">
-      <div><h2>Dankjewel! <em>De eerste twee fases zijn gehaald</em></h2><div class="bedrag">€ 13.000</div><p>opgehaald tijdens Landjuweel 2025 en 2026</p></div>
+      <div><h2>Crowdfunding</h2><h3>Dankjewel! <em>De eerste twee fases zijn gehaald</em></h3><div class="bedrag">€ 13.000</div><p>opgehaald tijdens Landjuweel 2025 en 2026</p></div>
       <div class="zacht"><p>Lieve gevers, dankjewel! Door jullie is het ontwerp af en kon de vergunningsfase starten. In 2027 begint de volgende fase: de fundering. Zo bouwen we stap voor stap, en je ziet hieronder precies waar het geld naartoe gaat.</p><p>Er komt een Tempel die we het hele jaar door kunnen gebruiken, die we kunnen afsluiten en isoleren, en die nog zeker 3 generaties mee kan.</p></div>
     </div>
     <ol class="doelen" aria-label="Fases van de crowdfunding">
@@ -128,7 +127,7 @@
 <!-- ===== DOE MEE ===== -->
 <section class="wrap sec doe" id="doemee">
   <div>
-    <h2>Doe meer dan doneren</h2>
+    <h2>Wil je meehelpen?</h2>
     <p class="zacht">We bouwen de nieuwe Tempel zoveel mogelijk samen. Heb je materialen, vakmanschap, een goed idee of tijd? Of wil je een groter bedrag doneren? Laat het weten, dan nemen we contact met je op.</p>
   </div>
   <form id="doeform" method="post">
@@ -155,7 +154,7 @@
 <!-- ===== SLOT ===== -->
 <footer class="slot">
   <img src="img/logo_canvas.svg" alt="Temple of Self" width="585" height="197" loading="lazy">
-  <div class="knoppen"><a class="link" href="#doemee">Doe meer dan doneren</a></div>
+  <div class="knoppen"><a class="link" href="#doemee">Wil je meehelpen?</a></div>
   <small>Temple of Self, Ruigoord</small>
 </footer>
 </div>
