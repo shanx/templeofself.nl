@@ -1,24 +1,9 @@
 // ===== PAS HIER AAN =====
-// Stand van de crowdfunding (Whydonate, 22 december 2026).
-const OPGEHAALD = 5145, GEVERS = 49;
 // Het formulier verstuurt alleen op templeofself.nl, naar hetzelfde Google Script als de huidige site.
 const FORMULIER = 'https://script.google.com/macros/s/AKfycbwHfXmCius8pLBljWaZ45mYwpfqcWCJm3UizrwsW0TqMiZVLuYvyFDuKlG4-oPFgut3iA/exec';
 
 {
   const $ = id => document.getElementById(id);
-
-  // Crowdfunding: een rij bogen als voortgangsbalk. Het lopende doel en het bedrag per boog staan in index.html (data-tot en data-per).
-  $('opgehaald').textContent = OPGEHAALD.toLocaleString('nl-NL');
-  $('gevers').textContent = GEVERS;
-  const bogen = $('bogen'), tot = +bogen.dataset.tot, per = +bogen.dataset.per, euro = b => `€\u00a0${b.toLocaleString('nl-NL')}`;
-  bogen.innerHTML = Array.from({ length: Math.ceil(tot / per) }, (_, i) => `<i style="--nr:${i};--vol:${Math.max(0, Math.min(1, (OPGEHAALD - i * per) / per)) * 100}%"></i>`).join('');
-  bogen.setAttribute('aria-valuenow', Math.min(OPGEHAALD, tot));
-  bogen.setAttribute('aria-valuetext', `${euro(OPGEHAALD)} van ${euro(tot)}`);
-  if ('IntersectionObserver' in window) {
-    bogen.classList.add('wacht');
-    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); bogen.classList.remove('wacht'); } }, { threshold: .4 });
-    io.observe(bogen);
-  }
 
   // Interview met David: op templeofself.nl speelt YouTube in de pagina zelf, pas na een klik. Elders (zoals in de voorbeeldversie) opent YouTube in een nieuw tabblad.
   const interview = $('interview');
