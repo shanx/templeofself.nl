@@ -1,8 +1,8 @@
 // Film achter de bovenkant: een lus van 36 seconden zonder zichtbare naad. De knop opent dezelfde film groot in beeld.
 {
   const $ = id => document.getElementById(id), film = $('kopfilm'), bios = $('bios'), groot = $('biosfilm');
-  // Bij 'minder beweging' of databesparing blijft het stilstaande beeld staan
-  const stil = matchMedia('(prefers-reduced-motion:reduce)').matches || !!navigator.connection?.saveData;
+  // Op telefoon en tablet, bij 'minder beweging' en bij databesparing blijft het stilstaande beeld staan; de film start dan alleen met de knop
+  const stil = matchMedia('(max-width:700px), (hover:none) and (pointer:coarse), (prefers-reduced-motion:reduce)').matches || !!navigator.connection?.saveData;
   let inBeeld = true;
 
   const telefoon = matchMedia('(max-width:700px) and (orientation:portrait)');
