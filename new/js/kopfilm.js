@@ -5,12 +5,15 @@
   const stil = matchMedia('(prefers-reduced-motion:reduce)').matches || !!navigator.connection?.saveData;
   let inBeeld = true;
 
-  const bron = () => (matchMedia('(max-width:700px)').matches ? film.dataset.staand : film.dataset.liggend) + '.mp4';
+  const telefoon = matchMedia('(max-width:700px) and (orientation:portrait)');
+  const bron = () => (telefoon.matches ? film.dataset.staand : film.dataset.liggend) + '.mp4';
   const speel = () => {
     if (stil || !inBeeld || bios.open) return;
     if (!film.src) film.src = bron();
     film.play().then(() => film.classList.add('loopt')).catch(() => {});
   };
+  // Telefoon gekanteld: de film die bij die stand hoort
+  telefoon.addEventListener('change', () => { if (film.src) { film.src = bron(); speel(); } });
   film.addEventListener('error', () => film.classList.remove('loopt'));
 
   // Stilzetten als de bovenkant uit beeld is
@@ -19,7 +22,7 @@
 
   $('bekijk').addEventListener('click', () => {
     film.pause();
-    if (!groot.src) groot.src = bron();
+    if (!groot.src.endsWith(bron())) groot.src = bron();
     if (groot.readyState) groot.currentTime = 0;
     document.documentElement.style.overflow = 'hidden';
     bios.showModal();
