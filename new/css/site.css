@@ -260,3 +260,21 @@ form [role=status]{margin:0;color:var(--hout)}
   .collage .zomernacht{width:94%;border-width:7px}.collage :is(.duo,.nu,.jaren) .beeld,.collage .interview .film{border-width:6px}
   .collage .nu::before{left:-40px;top:-34px}.collage .duo::before{top:-18px}.collage .duo{margin-top:40px}
 }
+
+/* water: de secties van de collage lopen met drie lagen langzame golven in elkaar over (js/site.js) */
+.collage .paneel{overflow:hidden}
+.collage main>.sec:not(#x){margin-top:0;border-radius:0!important;padding-block:clamp(90px,9vw,130px) clamp(150px,16vw,240px)}
+.collage .held{border-radius:var(--rond) var(--rond) 0 0}
+.collage #tempel{--vlak:#FBF1E2;z-index:1}.collage #geschiedenis{--vlak:#F4C595;z-index:2}.collage #sparen{--vlak:#D5DAA9;z-index:3}.collage #doemee{--vlak:#E5C9DE;z-index:4}.collage .slot{--vlak:#1F1A1C;position:relative;z-index:5;border-radius:0}
+.collage #tempel,.collage #geschiedenis,.collage #sparen{isolation:auto}
+.collage #sparen:not(#x){padding-top:clamp(170px,17vw,250px)}
+.collage .zomernacht{z-index:6;margin-block:clamp(-180px,-12vw,-90px) clamp(-120px,-8vw,-70px)}
+.collage .duo,.collage .nu,.collage .kopregel,.collage .jaren,.collage .interview,.collage .doe>*{position:relative;z-index:1}
+.collage .water{display:block;position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:clamp(46px,7.5vw,120px);overflow:hidden;pointer-events:none}
+.water svg{position:absolute;left:0;bottom:0;width:200%;height:100%;fill:var(--vlak);animation:stroom 26s linear infinite}
+.water svg:nth-child(1){opacity:.38;animation-duration:17s;animation-direction:reverse}
+.water svg:nth-child(2){opacity:.6;animation-duration:21s}
+@keyframes stroom{to{transform:translateX(-50%)}}
+.collage .bekijk{bottom:clamp(74px,9.5vw,146px)}
+.collage .slot{padding-top:clamp(40px,5vw,70px)}
+@media(prefers-reduced-motion:reduce){.water svg{animation:none}}
