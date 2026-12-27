@@ -242,14 +242,13 @@ form [role=status]{margin:0;color:var(--hout)}
 .collage .duo::before{content:"";position:absolute;z-index:-1;left:33%;top:-70px;width:clamp(190px,34vw,440px);aspect-ratio:1;border-radius:50%;background:#F1B77F}
 .collage .nu::before{content:"";position:absolute;z-index:-1;left:-90px;top:-60px;width:clamp(170px,26vw,340px);aspect-ratio:1;border-radius:50%;background:#D9774F}
 .collage #tempel,.collage #geschiedenis,.collage #sparen{isolation:isolate}
-.collage :is(.duo,.nu,.jaren) .beeld{border:10px solid #FFFDF8;border-radius:10px;box-shadow:0 18px 36px -20px rgba(60,25,30,.65);transition:rotate .4s}
+.collage :is(.duo,.nu,.jaren) .beeld{border:10px solid #FFFDF8;border-radius:10px;box-shadow:0 18px 36px -20px rgba(60,25,30,.65)}
 .collage .interview .film{border:10px solid #FFFDF8;border-radius:14px;rotate:1.6deg}
 .collage .duo figure:first-child .beeld{rotate:-3deg}.collage .duo figure:last-child .beeld{rotate:2.4deg}.collage .duo figure:last-child{translate:0 46px}
 .collage .nu .beeld{rotate:-2deg}
 .collage .jaren{gap:14px}.collage .jaren li:nth-child(1) .beeld{rotate:-3deg}.collage .jaren li:nth-child(2) .beeld{rotate:2deg}.collage .jaren li:nth-child(3) .beeld{rotate:-1.5deg}.collage .jaren li:nth-child(4) .beeld{rotate:3.2deg}
 .collage .jaren li:nth-child(even){translate:0 30px}
 .collage .jaren b{color:#4F1746}
-.collage main figure:hover .beeld,.collage .jaren li:hover .beeld{rotate:0deg}
 .collage .bedrag{color:#4F1746}
 .collage .duo figcaption,.collage .nu figcaption{margin-top:24px}.collage .jaren b{margin-top:22px}
 .collage .doelen li.behaald{background:#FFFDF8}.collage .doelen li.actief{background:#F1B77F;box-shadow:none}
