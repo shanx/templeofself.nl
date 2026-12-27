@@ -225,3 +225,38 @@ form [role=status]{margin:0;color:var(--hout)}
   .bekijk{right:28px;left:auto;bottom:22px;gap:14px;font-size:1.2rem}.bekijk .rond{width:54px;height:54px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* collage (27 dec 2026): tempelkleuren, grote koppen en foto's die over de randen heen liggen */
+.collage{--zacht:#4A4037}
+.collage h1,.collage h2{color:#4F1746;font-size:clamp(2.3rem,5.6vw,4.3rem);line-height:1.04}
+.collage .paneel{--gat:0px}
+.collage .paneel{margin:16px;background:#F4C595;border-radius:var(--rond)}
+.collage main>.sec{position:relative;margin-top:-40px;border-radius:0 0 90px 0;padding-block:clamp(120px,12vw,170px) clamp(110px,11vw,160px)}
+.collage #tempel{margin-top:0!important;background:#FBF1E2;z-index:4}
+.collage #geschiedenis{background:#F4C595;z-index:3;border-radius:0 0 0 90px!important}
+.collage .zomernacht{width:min(1180px,90%);margin:-84px auto -110px;rotate:-1.4deg;z-index:5;border:12px solid #FFFDF8;border-radius:14px;box-shadow:0 26px 50px -24px rgba(60,25,30,.6)}
+.collage #sparen{background:#D5DAA9;z-index:2;margin-top:0;padding-top:clamp(180px,17vw,240px)}
+.collage #doemee{background:#E5C9DE;z-index:1;border-radius:0!important}
+.collage .slot{margin-top:0;border-radius:0 0 var(--rond) var(--rond)}
+.collage .duo,.collage .nu{position:relative}
+.collage .duo::before{content:"";position:absolute;z-index:-1;left:33%;top:-70px;width:clamp(190px,34vw,440px);aspect-ratio:1;border-radius:50%;background:#F1B77F}
+.collage .nu::before{content:"";position:absolute;z-index:-1;left:-90px;top:-60px;width:clamp(170px,26vw,340px);aspect-ratio:1;border-radius:50%;background:#D9774F}
+.collage #tempel,.collage #geschiedenis,.collage #sparen{isolation:isolate}
+.collage :is(.duo,.nu,.jaren) .beeld{border:10px solid #FFFDF8;border-radius:10px;box-shadow:0 18px 36px -20px rgba(60,25,30,.65);transition:rotate .4s}
+.collage .interview .film{border:10px solid #FFFDF8;border-radius:14px;rotate:1.6deg}
+.collage .duo figure:first-child .beeld{rotate:-3deg}.collage .duo figure:last-child .beeld{rotate:2.4deg}.collage .duo figure:last-child{translate:0 46px}
+.collage .nu .beeld{rotate:-2deg}
+.collage .jaren{gap:14px}.collage .jaren li:nth-child(1) .beeld{rotate:-3deg}.collage .jaren li:nth-child(2) .beeld{rotate:2deg}.collage .jaren li:nth-child(3) .beeld{rotate:-1.5deg}.collage .jaren li:nth-child(4) .beeld{rotate:3.2deg}
+.collage .jaren li:nth-child(even){translate:0 30px}
+.collage .jaren b{color:#4F1746}
+.collage main figure:hover .beeld,.collage .jaren li:hover .beeld{rotate:0deg}
+.collage .bedrag{color:#4F1746}
+.collage .duo figcaption,.collage .nu figcaption{margin-top:24px}.collage .jaren b{margin-top:22px}
+.collage .doelen li.behaald{background:#FFFDF8}.collage .doelen li.actief{background:#F1B77F;box-shadow:none}
+.collage .jaren{margin-bottom:96px}
+@media(max-width:700px){
+  .collage .jaren li:nth-child(even),.collage .duo figure:last-child{translate:none}
+  .collage .paneel{margin:8px}.collage main>.sec{border-radius:0 0 48px 0;margin-top:-28px}.collage #geschiedenis{border-radius:0 0 0 48px!important}
+  .collage .zomernacht{width:94%;border-width:7px}.collage :is(.duo,.nu,.jaren) .beeld,.collage .interview .film{border-width:6px}
+  .collage .nu::before{left:-40px;top:-34px}.collage .duo::before{top:-18px}.collage .duo{margin-top:40px}
+}
