@@ -246,6 +246,8 @@ form [role=status]{margin:0;color:var(--hout)}
 .collage .interview .film{border:10px solid #FFFDF8;border-radius:14px;rotate:1.6deg}
 .collage .duo figure:first-child .beeld{rotate:-3deg}.collage .duo figure:last-child .beeld{rotate:2.4deg}.collage .duo figure:last-child{translate:0 46px}
 .collage .nu .beeld{rotate:-2deg}
+/* kop "De Temple of Self" op een regel: de tekstkolom is precies zo breed als de kop, de foto krijgt de rest */
+@media(min-width:961px){.collage .nu{grid-template-columns:minmax(0,1fr) max-content}.collage .nu h2{white-space:nowrap}.collage .nu>div p{width:0;min-width:100%}}
 .collage .jaren{gap:14px}.collage .jaren li:nth-child(1) .beeld{rotate:-3deg}.collage .jaren li:nth-child(2) .beeld{rotate:2deg}.collage .jaren li:nth-child(3) .beeld{rotate:-1.5deg}.collage .jaren li:nth-child(4) .beeld{rotate:3.2deg}
 .collage .jaren li:nth-child(even){translate:0 30px}
 .collage .jaren b{color:#4F1746}
