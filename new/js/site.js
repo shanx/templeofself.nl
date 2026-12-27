@@ -31,15 +31,15 @@ const FORMULIER = 'https://script.google.com/macros/s/AKfycbwHfXmCius8pLBljWaZ45
   });
 }
 
-// Water tussen de secties: drie lagen golven die langzaam langs elkaar schuiven. Elke laag is twee keer dezelfde golf, dus zonder naad.
+// Water tussen de secties: drie lagen stilstaande golven over elkaar.
 {
   const NS = 'http://www.w3.org/2000/svg';
-  const golf = (a, b, f, y0) => { let d = 'M0 120'; for (let x = 0; x <= 2400; x += 12) { const t = x / 1200 * Math.PI * 2; d += `L${x} ${(y0 + a * Math.sin(t + f) + b * Math.sin(t * 2 + f * 1.7)).toFixed(1)}`; } return d + 'L2400 120Z'; };
+  const golf = (a, b, f, y0) => { let d = 'M0 120'; for (let x = 0; x <= 1200; x += 12) { const t = x / 1200 * Math.PI * 2; d += `L${x} ${(y0 + a * Math.sin(t + f) + b * Math.sin(t * 2 + f * 1.7)).toFixed(1)}`; } return d + 'L1200 120Z'; };
   document.querySelectorAll('.collage :is(#tempel,#geschiedenis,#sparen,#doemee,.slot)').forEach((s, i) => {
     const w = document.createElement('div'); w.className = 'water'; w.setAttribute('aria-hidden', 'true');
     for (const p of [[17, 9, i * 1.3, 34], [15, 10, i * 2.1 + 2, 54], [16, 8, i * 1.7 + 4, 80]]) {
       const v = document.createElementNS(NS, 'svg'), l = document.createElementNS(NS, 'path');
-      v.setAttribute('viewBox', '0 0 2400 120'); v.setAttribute('preserveAspectRatio', 'none'); l.setAttribute('d', golf(...p)); v.append(l); w.append(v);
+      v.setAttribute('viewBox', '0 0 1200 120'); v.setAttribute('preserveAspectRatio', 'none'); l.setAttribute('d', golf(...p)); v.append(l); w.append(v);
     }
     s.prepend(w);
   });
