@@ -1,1363 +1,174 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="nl">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <meta name="color-scheme" content="dark" />
-        <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-        <link rel="apple-touch-icon" href="favicon.svg" />
-        <title>Een nieuwe Tempel op Ruigoord</title>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Temple of Self</title>
+<link rel="icon" href="favicon-48.png?v=2" sizes="48x48" type="image/png">
+<link rel="icon" href="favicon.svg?v=2" sizes="any" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+<meta name="description" content="Een nieuwe Tempel op Ruigoord: een plek voor verstilling, verwondering en verbinding, het hele jaar door.">
+<link rel="canonical" href="https://templeofself.nl/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:site_name" content="Temple of Self">
+<meta property="og:title" content="Een nieuwe Tempel op Ruigoord">
+<meta property="og:description" content="Een nieuwe Tempel op Ruigoord, voor het hele jaar. Bekijk de film en bouw mee.">
+<meta property="og:url" content="https://templeofself.nl/">
+<meta property="og:image" content="https://templeofself.nl/img/delen.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="De nieuwe Tempel in de sneeuw, van binnen warm verlicht">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;1,500&family=Jost:wght@400;500&display=swap">
+<link rel="stylesheet" href="css/site.css?v=39469253">
+</head>
+<body class="collage">
+<div class="paneel">
 
-        <!-- Social pre-render (WhatsApp / Signal / Telegram / iMessage / Facebook) -->
-        <meta
-            name="description"
-            content="Op Ruigoord staat al 10 jaar de Temple of Self. Help mee een nieuwe Tempel te bouwen die het hele jaar door gebruikt kan worden. 500 x €10, dat moet lukken!"
-        />
-        <meta property="og:type" content="website" />
-        <meta property="og:site_name" content="Temple of Self — Ruigoord" />
-        <meta property="og:url" content="https://templeofself.nl/" />
-        <meta property="og:title" content="Een nieuwe Tempel op Ruigoord" />
-        <meta
-            property="og:description"
-            content="die het hele jaar door gebruikt kan worden"
-        />
-        <meta
-            property="og:image"
-            content="https://whydonate.com/cdn-cgi/imagedelivery/_0vgnXOEIHPwLg2E52a7gg/production/fundraiser_header/b05782b4964c4a1c/public"
-        />
-        <meta property="og:image:width" content="1200" />
-        <meta property="og:image:height" content="630" />
-        <meta property="og:image:alt" content="De Temple of Self op Ruigoord" />
-        <meta property="og:locale" content="nl_NL" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Een nieuwe Tempel op Ruigoord" />
-        <meta
-            name="twitter:description"
-            content="die het hele jaar door gebruikt kan worden"
-        />
-        <meta
-            name="twitter:image"
-            content="https://whydonate.com/cdn-cgi/imagedelivery/_0vgnXOEIHPwLg2E52a7gg/production/fundraiser_header/b05782b4964c4a1c/public"
-        />
-        <meta name="theme-color" content="#2E2C96" />
+<!-- ===== BOVENKANT: de film van de Tempel loopt achter logo, menu en knoppen door ===== -->
+<div class="held" id="top">
+  <picture class="heldbeeld"><source media="(max-width:700px) and (orientation:portrait)" srcset="img/kop_staand.jpg"><img src="img/kop_liggend.jpg" alt="Render: de nieuwe Tempel tussen riet en water op Ruigoord, bij zonsondergang" width="1920" height="1080" fetchpriority="high"></picture>
+  <video id="kopfilm" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-liggend="film/kop_liggend" data-staand="film/kop_staand"></video>
+  <header class="wrap kop">
+    <nav class="menu links" aria-label="Hoofdmenu"><a href="#tempel">De Tempel</a><a href="#tijdlijn">Geschiedenis</a><a class="smal" href="#doemee">Doe mee</a></nav>
+    <a class="logo" href="#top" aria-label="Temple of Self, naar boven"><img src="img/logo_canvas.svg" alt="Temple of Self" width="585" height="197"></a>
+    <div class="menu rechts"><a href="#sparen">Crowdfunding</a><a href="#doemee">Doe mee</a></div>
+  </header>
+  <button class="bekijk" id="bekijk" type="button" aria-haspopup="dialog"><span class="rond" aria-hidden="true"><svg width="18" height="20" viewBox="0 0 12 14"><path d="M1 1L11 7L1 13Z" fill="currentColor"/></svg></span><span>Bekijk de 3D animatie <small>Ontwerp nieuwe Tempel</small></span></button>
+</div>
 
-        <link
-            href="https://plugin.whydonate.com/wdplugin-style.css"
-            rel="stylesheet"
-            type="text/css"
-        />
-        <style>
-            :root {
-                color-scheme: dark;
-                --primary: #32bf55;
-                --secondary: #2e2c96;
-                --ink: #ececf0;
-                --muted: #a6a6b0;
-                --bg: #17171b;
-                --card-radius: 21px;
-            }
-            * {
-                box-sizing: border-box;
-            }
-            html,
-            body {
-                margin: 0;
-                padding: 0;
-                background: var(--bg);
-                color: var(--ink);
-                font-family:
-                    Roboto,
-                    system-ui,
-                    -apple-system,
-                    sans-serif;
-                line-height: 1.6;
-                -webkit-text-size-adjust: 100%;
-            }
-            .page {
-                max-width: 640px;
-                margin: 0 auto;
-                padding: 0 16px 48px;
-            }
+<main>
+<!-- ===== DE NIEUWE TEMPEL ===== -->
+<section class="wrap sec" id="tempel">
+  <div class="kopregel">
+    <h1>Een nieuwe Tempel voor het hele jaar</h1>
+    <p class="zacht">Op Ruigoord staat al 10 jaar de Temple of Self. Dit open houten gebouw wordt met name gebruikt als een plek voor verstilling, verwondering en verbinding tijdens Landjuweel, het jaarlijkse zomerfestival en hoogtepunt in het dorp. We willen de huidige structuur gaan vervangen voor een bouw- en kunstwerk dat het hele jaar door gebruikt kan worden en nog minimaal 3 generaties Ruigoord weer en wind kan doorstaan.</p>
+  </div>
+  <div class="duo">
+    <figure><div class="beeld"><img src="img/ontwerp_open_midden.jpg" alt="Render: de nieuwe Tempel tussen riet en water, met alle puien en ramen omhoog geklapt" width="1400" height="1200" loading="lazy"></div><figcaption>In de zomer kan hij helemaal open zoals de huidige Tempel.</figcaption></figure>
+    <figure><div class="beeld"><img src="img/ontwerp_winter.jpg" alt="Render: de nieuwe Tempel in de winter, dicht en van binnen warm verlicht, met sneeuw op het dak en spiegeling in het water" width="1000" height="1250" loading="lazy"></div><figcaption>In de winter is het binnen warm en stil. Zo is er het hele jaar door plek voor meditatie, dans en workshops.</figcaption></figure>
+  </div>
+</section>
 
-            /* Hero */
-            .hero {
-                margin: 0 -16px 20px;
-                position: relative;
-            }
-            .hero img {
-                display: block;
-                width: 100%;
-                height: auto;
-            }
-            /* Title lives inside the widget card (injected). Keep an h1 in
-               the DOM for SEO/screen readers, but hide it visually. */
-            h1.sr-only {
-                position: absolute;
-                width: 1px;
-                height: 1px;
-                padding: 0;
-                margin: -1px;
-                overflow: hidden;
-                clip: rect(0, 0, 0, 0);
-                white-space: nowrap;
-                border: 0;
-            }
+<!-- ===== WIE WE ZIJN EN GESCHIEDENIS, samen een paneel ===== -->
+<section class="wrap sec" id="geschiedenis">
+  <div class="nu">
+  <figure><div class="beeld"><img src="img/tempel_nu_dag.jpg" alt="De huidige Tempel overdag: een open houten bouwwerk met wit doek, waar mensen op strobalen bij elkaar zitten" width="1600" height="824" loading="lazy"></div><figcaption>De huidige Tempel, Landjuweel 2026</figcaption></figure>
+  <div>
+    <h2>De Temple of Self</h2>
+    <p class="zacht">‘De Tempel’ is een plek voor de spirituele dingen in het dorp. Een stilteplek waar mensen zich even kunnen terugtrekken: een thuis voor reflectie, persoonlijke groei en ontmoeting. Van meditatie en yoga tot kunst en dans, met een gezonde dosis glitter.</p>
+  </div>
+  </div>
+  <div class="kopregel">
+    <h2>Een wonderlijke geschiedenis</h2>
+    <div class="zacht">
+      <p>Deze Tempel is gebouwd in 2016 voor Nowhere Festival in Spanje. Daarna kwam de constructie mee terug naar Nederland en vond hier op wonderlijke wijze een thuis. Zes jaar eerder had David Frank, Ruigoorder van het eerste uur, al een stiltecentrum ontworpen, met bijna dezelfde maat en vorm. Hij had ook al een vergunning geregeld en het gebouw ingetekend in het bestemmingsplan, precies op deze plek.</p>
+      <p>Doordat hij ziek werd is de bouw ervan nooit gerealiseerd. Maar de Tempel kon door dit pure toeval <span class="kosmisch">(of een kosmisch lek…?)</span> blijven staan. En hierdoor kunnen we nu ook een nieuwe Tempel bouwen, want het huidige bouwwerk is na 10 jaar weer en wind aan vervanging toe.</p>
+    </div>
+  </div>
+  <div class="interview">
+    <blockquote>
+      <p>“Oh, kijk, ik heb het opgegeven en het komt toch. En dan is het dus goed, hè.”</p>
+      <footer>David Frank, over het moment dat er opeens een Tempel stond op de plek van zijn stiltecentrum</footer>
+    </blockquote>
+    <div>
+      <div class="film" id="interview" data-youtube="j-xWVKpoL-8">
+        <img src="img/interview_david.jpg" alt="David Frank lacht tijdens het interview, met achter hem een raam van glas-in-lood" width="1280" height="720" loading="lazy">
+        <a class="start" href="https://www.youtube.com/watch?v=j-xWVKpoL-8" target="_blank" rel="noopener"><span aria-hidden="true"><svg width="18" height="20" viewBox="0 0 12 14" style="margin-left:4px"><path d="M1 1L11 7L1 13Z" fill="currentColor"/></svg></span><span>Interview met David Frank<small>8 minuten</small></span></a>
+      </div>
+      <p class="meteen"><a class="link" href="https://www.youtube.com/watch?v=j-xWVKpoL-8&amp;t=250s" data-vanaf="250" target="_blank" rel="noopener">Meteen naar het stuk over de Tempel (4:10)</a></p>
+    </div>
+  </div>
+  <ol class="jaren" id="tijdlijn">
+    <li><div class="beeld schets"><img src="img/geschiedenis_2010.jpg" alt="Pentekening van een stiltecentrum op palen, door David Frank" width="1040" height="549" loading="lazy"></div><b>2010</b><span>Ontwerp stiltecentrum door David Frank</span></li>
+    <li><div class="beeld"><img src="img/geschiedenis_2016.jpg" alt="De Tempel in een droog Spaans landschap, met een grote groep mensen ervoor" width="555" height="370" loading="lazy"></div><b>2016</b><span>De Tempel op Nowhere Festival in Spanje. Foto: Jan Willem Groen</span></li>
+    <li><div class="beeld"><img src="img/geschiedenis_2019.jpg" alt="De Tempel op Ruigoord, tussen riet en geel bloeiend koolzaad" width="790" height="504" loading="lazy"></div><b>2019</b><span>De Tempel op Ruigoord</span></li>
+    <li><div class="beeld"><img src="img/geschiedenis_2026.jpg" alt="Houten maquette van de nieuwe Tempel, te zien in de huidige Tempel" width="1092" height="742" loading="lazy"></div><b>2026</b><span>Maquette van de nieuwe Tempel op Landjuweel</span></li>
+  </ol>
+</section>
 
-            /* Intro text */
-            .intro h2 {
-                color: var(--primary);
-                font-size: 1.2rem;
-                margin: 28px 0 6px;
-            }
-            .intro p {
-                margin: 0 0 14px;
-            }
-            .intro p.milestone {
-                margin: 4px 0 18px;
-                padding: 12px 16px;
-                border-left: 4px solid var(--primary);
-                background: #202027;
-                border-radius: 0 12px 12px 0;
-                color: var(--ink);
-                font-size: 1.05rem;
-                font-weight: 600;
-            }
-            .intro p.milestone strong {
-                color: var(--primary);
-            }
-            .cf-link {
-                display: block;
-                width: fit-content;
-                max-width: 100%;
-                margin: 28px auto 0;
-                padding: 13px 22px;
-                border-radius: 27px;
-                background: var(--primary);
-                color: #fff;
-                font-weight: 600;
-                text-align: center;
-                text-decoration: none;
-                transition:
-                    background 0.2s,
-                    transform 0.1s;
-            }
-            .cf-link:hover {
-                background: #2aa549;
-            }
-            .cf-link:active {
-                transform: translateY(1px);
-            }
+<figure class="zomernacht"><div class="beeld"><img src="img/tempel_nu_nacht.jpg" alt="De Tempel bij nacht met lampjes en dansende mensen, op de achtergrond een verlicht zeeschip in de haven" width="1800" height="624" loading="lazy"></div><figcaption>Zomernacht op Landjuweel</figcaption></figure>
 
-            /* Thank-you banner (post-donation) */
-            .thanks {
-                background: linear-gradient(135deg, #2e2c96, #3b39b8);
-                border-radius: var(--card-radius);
-                padding: 22px 20px;
-                margin: 8px 0 24px;
-                color: #fff;
-            }
-            .thanks h2 {
-                margin: 0 0 8px;
-                font-size: 1.35rem;
-                color: #fff;
-            }
-            .thanks p {
-                margin: 0 0 10px;
-                color: #eceafc;
-            }
-            .thanks-cta {
-                display: inline-block;
-                margin-top: 6px;
-                padding: 11px 20px;
-                border-radius: 27px;
-                background: var(--primary);
-                color: #fff;
-                font-weight: 600;
-                text-decoration: none;
-            }
+<!-- ===== CROWDFUNDING ===== (bedragen en fases pas je hieronder aan) -->
+<section class="wrap sec" id="sparen">
+  <div class="sparen">
+    <div class="kopregel">
+      <div><h2>Crowdfunding</h2><h3>Dankjewel! <em>De eerste twee fases zijn gehaald</em></h3><div class="bedrag">€ 13.000</div><p>opgehaald tijdens Landjuweel 2025 en 2026</p></div>
+      <div class="zacht"><p>Lieve gevers, dankjewel! Door jullie is het ontwerp af en kon de vergunningsfase starten. In 2027 begint de volgende fase: de fundering. Zo bouwen we stap voor stap, en je ziet hieronder precies waar het geld naartoe gaat.</p><p>Er komt een Tempel die we het hele jaar door kunnen gebruiken, die we kunnen afsluiten en isoleren, en die nog zeker 3 generaties mee kan.</p></div>
+    </div>
+    <ol class="doelen" aria-label="Fases van de crowdfunding">
+      <li class="behaald">
+        <span class="punt" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.5l3 3 6-7"/></svg></span>
+        <div class="som"><b>Fase 1</b><span class="stand">Gehaald</span><span class="bij">Landjuweel 2025</span><span class="geld">€&nbsp;5.000</span></div>
+        <div class="uitleg"><h3>Het nieuwe ontwerp maken</h3><p>Met dit geld hebben we een architect ingehuurd en samen het nieuwe ontwerp gemaakt: open in de zomer, dicht en warm in de winter, met beneden één open zaal.</p></div>
+      </li>
+      <li class="behaald">
+        <span class="punt" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.5l3 3 6-7"/></svg></span>
+        <div class="som"><b>Fase 2</b><span class="stand">Gehaald</span><span class="bij">Landjuweel 2026</span><span class="geld">€&nbsp;8.000</span></div>
+        <div class="uitleg"><h3>Het ontwerp afronden en de vergunningsfase starten</h3><p>Met dit geld hebben we het ontwerp afgerond en konden we de vergunningsfase starten. Het geld gaat onder andere naar de architect en de constructeur, die zorgt dat vaststaat dat de Tempel stevig en veilig is.</p></div>
+      </li>
+      <li class="actief">
+        <span class="punt" aria-hidden="true"></span>
+        <div class="som"><b>Fase 3</b><span class="stand">Start in 2027</span><span class="geld">€&nbsp;20.000</span></div>
+        <div class="uitleg"><h3>De fundering leggen</h3><p>Met de volgende fase financieren we het aanleggen van de fundering, de basis waar de nieuwe Tempel op komt te staan. Het bedrag is een schatting.</p></div>
+      </li>
+      <li>
+        <span class="punt" aria-hidden="true"></span>
+        <div class="som"><b>Daarna</b></div>
+        <div class="uitleg"><h3>Het houten frame, de puien en het dak</h3><p>Hiervoor komt een nieuwe financieringsronde. In totaal hebben we naar schatting een paar ton nodig.</p></div>
+      </li>
+    </ol>
+    <div class="verder">
+      <p>Wil je weten wanneer de volgende crowdfunding begint?</p>
+      <a class="knop goud" href="https://www.instagram.com/templeofself.ruigoord/" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2" y="2" width="16" height="16" rx="4.6"/><circle cx="10" cy="10" r="3.7"/><circle cx="14.5" cy="5.5" r="1" fill="currentColor" stroke="none"/></svg>Volg ons op Instagram</a>
+    </div>
+  </div>
+</section>
 
-            /* Contribute-more section + form */
-            .contribute {
-                margin: 40px 0 0;
-                padding: 24px 20px;
-                background: #202027;
-                border: 1px solid #33333c;
-                border-radius: var(--card-radius);
-            }
-            .contribute h2 {
-                margin: 0 0 6px;
-                color: var(--primary);
-                font-size: 1.3rem;
-            }
-            .contribute-intro {
-                margin: 0 0 18px;
-                color: var(--ink);
-            }
-            .contribute-form {
-                display: flex;
-                flex-direction: column;
-                gap: 16px;
-            }
-            .field {
-                display: flex;
-                flex-direction: column;
-                gap: 6px;
-                border: 0;
-                padding: 0;
-                margin: 0;
-            }
-            .field > span,
-            .field legend {
-                font-weight: 600;
-                color: var(--ink);
-                font-size: 0.95rem;
-                padding: 0;
-            }
-            .field input[type="text"],
-            .field input[type="email"],
-            .field textarea {
-                width: 100%;
-                padding: 12px 14px;
-                border-radius: 12px;
-                border: 1px solid #3d3d47;
-                background: #17171b;
-                color: var(--ink);
-                font: inherit;
-            }
-            .field input:focus,
-            .field textarea:focus {
-                outline: 2px solid var(--primary);
-                outline-offset: 1px;
-                border-color: var(--primary);
-            }
-            .field textarea {
-                resize: vertical;
-            }
-            .check {
-                display: flex;
-                align-items: center;
-                gap: 9px;
-                font-weight: 400;
-                color: var(--ink);
-                margin-top: 8px;
-                cursor: pointer;
-            }
-            .check input {
-                width: 18px;
-                height: 18px;
-                accent-color: var(--primary);
-            }
-            .contribute-submit {
-                align-self: flex-start;
-                padding: 13px 26px;
-                border: 0;
-                border-radius: 27px;
-                background: var(--primary);
-                color: #fff;
-                font-weight: 600;
-                font-size: 1rem;
-                cursor: pointer;
-                transition: background 0.2s;
-            }
-            .contribute-submit:hover {
-                background: #2aa549;
-            }
-            .contribute-submit:disabled {
-                opacity: 0.6;
-                cursor: default;
-            }
-            .form-status {
-                margin: 0;
-                font-weight: 600;
-                min-height: 1.2em;
-            }
-            .form-status.ok {
-                color: var(--primary);
-            }
-            .form-status.err {
-                color: #ff6b6b;
-            }
+<!-- ===== DOE MEE ===== -->
+<section class="wrap sec doe" id="doemee">
+  <div>
+    <h2>Wil je meehelpen?</h2>
+    <p class="zacht">We bouwen de nieuwe Tempel zoveel mogelijk samen. Heb je materialen, vakmanschap, een goed idee of tijd? Of wil je een groter bedrag doneren? Laat het weten, dan nemen we contact met je op.</p>
+  </div>
+  <form id="doeform" method="post">
+    <div class="rij">
+      <div class="veld"><label for="v-naam">Naam</label><input id="v-naam" name="naam" type="text" autocomplete="name" required></div>
+      <div class="veld"><label for="v-mail">E-mail</label><input id="v-mail" name="email" type="email" autocomplete="email" required></div>
+    </div>
+    <fieldset><legend>Hoe wil je bijdragen?</legend><div class="chips">
+      <label><input type="checkbox" id="v-1" name="bijdrage" value="Materialen"><span>Materialen</span></label>
+      <label><input type="checkbox" id="v-2" name="bijdrage" value="Vakmanschap / expertise"><span>Vakmanschap / expertise</span></label>
+      <label><input type="checkbox" id="v-3" name="bijdrage" value="Meedenken / ideeën"><span>Meedenken / ideeën</span></label>
+      <label><input type="checkbox" id="v-4" name="bijdrage" value="Handen / tijd"><span>Handen / tijd</span></label>
+      <label><input type="checkbox" id="v-5" name="bijdrage" value="Grotere donatie"><span>Grotere donatie</span></label>
+      <label><input type="checkbox" id="v-6" name="bijdrage" value="Anders"><span>Anders</span></label>
+    </div></fieldset>
+    <div class="veld"><label for="v-toel">Toelichting</label><textarea id="v-toel" name="toelichting" placeholder="Vertel kort wat je kunt of wilt bijdragen"></textarea></div>
+    <div><button class="knop" type="submit">Verstuur</button></div>
+    <p id="formstatus" role="status" hidden></p>
+  </form>
+  <iframe id="formulier" name="formulier" title="Verzenden" hidden></iframe>
+</section>
+</main>
 
-            /* Carousel — mobile first, CSS scroll-snap */
-            .carousel {
-                margin: 28px -16px;
-                position: relative;
-            }
-            .arrow {
-                position: absolute;
-                top: 50%;
-                transform: translateY(-50%);
-                z-index: 2;
-                width: 44px;
-                height: 44px;
-                border: 0;
-                border-radius: 50%;
-                background: rgba(46, 44, 150, 0.85);
-                color: #fff;
-                font-size: 22px;
-                line-height: 1;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                cursor: pointer;
-                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
-                transition:
-                    background 0.2s,
-                    opacity 0.2s;
-                -webkit-tap-highlight-color: transparent;
-            }
-            .arrow:hover {
-                background: var(--primary);
-            }
-            .arrow[disabled] {
-                opacity: 0.35;
-                cursor: default;
-            }
-            .arrow.prev {
-                left: 20px;
-            }
-            .arrow.next {
-                right: 20px;
-            }
-            .carousel-track {
-                display: flex;
-                align-items: center;
-                gap: 10px;
-                overflow-x: auto;
-                scroll-snap-type: x mandatory;
-                scroll-behavior: smooth;
-                -webkit-overflow-scrolling: touch;
-                padding: 0 16px;
-                scrollbar-width: none;
-            }
-            .carousel-track::-webkit-scrollbar {
-                display: none;
-            }
-            .slide {
-                flex: 0 0 88%;
-                scroll-snap-align: center;
-                border-radius: var(--card-radius);
-                overflow: hidden;
-            }
-            /* Photos size to their own aspect — no fixed box, so no
-               letterbox frame and the in-image text stays visible. */
-            .slide img {
-                width: 100%;
-                height: auto;
-                display: block;
-            }
-            .slide:not(.video) img {
-                cursor: zoom-in;
-            }
-            /* The video slide keeps a fixed 16:9 box for the thumb/iframe. */
-            .slide.video {
-                aspect-ratio: 16 / 9;
-            }
-            .slide.video img {
-                height: 100%;
-                object-fit: cover;
-            }
+<!-- ===== SLOT ===== -->
+<footer class="slot">
+  <img src="img/logo_canvas.svg" alt="Temple of Self" width="585" height="197" loading="lazy">
+  <div class="knoppen"><a class="knop goud" href="https://www.instagram.com/templeofself.ruigoord/" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2" y="2" width="16" height="16" rx="4.6"/><circle cx="10" cy="10" r="3.7"/><circle cx="14.5" cy="5.5" r="1" fill="currentColor" stroke="none"/></svg>Volg ons op Instagram</a><a class="link" href="#doemee">Wil je meehelpen?</a></div>
+  <small>Temple of Self, Ruigoord</small>
+</footer>
+</div>
 
-            /* Lightbox */
-            .lightbox {
-                position: fixed;
-                inset: 0;
-                z-index: 1000;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                padding: 24px;
-                background: rgba(0, 0, 0, 0.92);
-            }
-            .lightbox[hidden] {
-                display: none;
-            }
-            .lightbox img {
-                max-width: 100%;
-                max-height: 100%;
-                width: auto;
-                height: auto;
-                border-radius: 8px;
-                box-shadow: 0 8px 40px rgba(0, 0, 0, 0.6);
-            }
-            .lightbox-close {
-                position: absolute;
-                top: 14px;
-                right: 18px;
-                width: 44px;
-                height: 44px;
-                border: 0;
-                border-radius: 50%;
-                background: rgba(255, 255, 255, 0.15);
-                color: #fff;
-                font-size: 28px;
-                line-height: 1;
-                cursor: pointer;
-                -webkit-tap-highlight-color: transparent;
-            }
-            .lightbox-close:hover {
-                background: rgba(255, 255, 255, 0.28);
-            }
-            .lightbox-nav {
-                position: absolute;
-                top: 50%;
-                transform: translateY(-50%);
-                width: 52px;
-                height: 52px;
-                border: 0;
-                border-radius: 50%;
-                background: rgba(255, 255, 255, 0.15);
-                color: #fff;
-                font-size: 30px;
-                line-height: 1;
-                cursor: pointer;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                -webkit-tap-highlight-color: transparent;
-            }
-            .lightbox-nav:hover {
-                background: rgba(255, 255, 255, 0.28);
-            }
-            .lightbox-prev {
-                left: 12px;
-            }
-            .lightbox-next {
-                right: 12px;
-            }
-            .lightbox-nav[hidden] {
-                display: none;
-            }
-            /* Video slide: click-to-play facade */
-            .slide.video {
-                background: #000;
-            }
-            .video-facade {
-                width: 100%;
-                height: 100%;
-                padding: 0;
-                border: 0;
-                margin: 0;
-                position: relative;
-                cursor: pointer;
-                background: #000;
-                display: block;
-            }
-            .video-facade img {
-                opacity: 0.9;
-                transition: opacity 0.2s;
-            }
-            .video-facade:hover img {
-                opacity: 1;
-            }
-            .play-btn {
-                position: absolute;
-                top: 50%;
-                left: 50%;
-                transform: translate(-50%, -50%);
-                width: 68px;
-                height: 68px;
-                border-radius: 50%;
-                background: rgba(46, 44, 150, 0.9);
-                box-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
-            }
-            .play-btn::after {
-                content: "";
-                position: absolute;
-                top: 50%;
-                left: 54%;
-                transform: translate(-50%, -50%);
-                border-style: solid;
-                border-width: 12px 0 12px 20px;
-                border-color: transparent transparent transparent #fff;
-            }
-            .slide.video iframe {
-                width: 100%;
-                height: 100%;
-                border: 0;
-                display: block;
-            }
-            .dots {
-                display: flex;
-                justify-content: center;
-                gap: 8px;
-                margin-top: 14px;
-            }
-            .dot {
-                width: 8px;
-                height: 8px;
-                border-radius: 50%;
-                border: 0;
-                padding: 0;
-                background: #cfcfd6;
-                cursor: pointer;
-                transition:
-                    background 0.2s,
-                    transform 0.2s;
-            }
-            .dot[aria-current="true"] {
-                background: var(--primary);
-                transform: scale(1.35);
-            }
-
-            /* Donation widget */
-            .widget-wrap {
-                width: 100%;
-                margin-top: 8px;
-            }
-            .share-widget,
-            .share-widget * {
-                max-width: 100%;
-            }
-            .wd-part-currency-group,
-            .wd-part-interval-group {
-                display: none !important;
-            }
-
-            /* Larger screens: show a bit more of neighbouring slides */
-            @media (min-width: 560px) {
-                .slide {
-                    flex-basis: 60%;
-                }
-            }
-        </style>
-    </head>
-    <body>
-        <div class="page">
-            <h1 class="sr-only">Een nieuwe Tempel op Ruigoord</h1>
-
-            <!-- Thank-you banner: shown by JS after returning from a donation -->
-            <div id="thanks" class="thanks" hidden>
-                <h2>Dankjewel — je bouwt mee! ✨</h2>
-                <p>
-                    Jouw bijdrage brengt de nieuwe Tempel op Ruigoord dichterbij.
-                    Samen leggen we, steen voor steen, een mooi startbedrag neer.
-                </p>
-                <p>
-                    Er is méér nodig dan geld alleen. Heb je materialen,
-                    vakmanschap, een goed idee of tijd? Laat het hieronder weten en
-                    bouw mee aan dit nieuwe hoofdstuk.
-                </p>
-                <a class="thanks-cta" href="#bijdragen">Ik wil meer bijdragen →</a>
-            </div>
-
-            <!-- Donation form — top of the page -->
-            <div class="widget-wrap">
-                <div
-                    id="share-widget-new-temple-for-ruigoord"
-                    class="share-widget"
-                    data-slug="new-temple-for-ruigoord"
-                    data-lang="en"
-                    data-primary-color="#32BF55"
-                    data-secondary-color="#2E2C96"
-                    data-font-family="Roboto"
-                    data-button-radius="27"
-                    data-card-radius="21"
-                    data-donation-amount-size="16"
-                    data-button-text-size="20"
-                    data-card="show"
-                    data-form_mode="donation-form+image"
-                ></div>
-            </div>
-
-            <!-- Media carousel: video + photos -->
-            <div
-                class="carousel"
-                role="region"
-                aria-label="Foto's en video van de Temple of Self"
-            >
-                <button
-                    class="arrow prev"
-                    id="carousel-prev"
-                    type="button"
-                    aria-label="Vorige"
-                >
-                    ‹
-                </button>
-                <button
-                    class="arrow next"
-                    id="carousel-next"
-                    type="button"
-                    aria-label="Volgende"
-                >
-                    ›
-                </button>
-                <div class="carousel-track" id="carousel-track">
-                    <div class="slide video" data-youtube="j-xWVKpoL-8">
-                        <button
-                            class="video-facade"
-                            type="button"
-                            aria-label="Video afspelen"
-                        >
-                            <img
-                                loading="lazy"
-                                src="https://img.youtube.com/vi/j-xWVKpoL-8/maxresdefault.jpg"
-                                alt="Video over de Temple of Self op Ruigoord"
-                            />
-                            <span class="play-btn" aria-hidden="true"></span>
-                        </button>
-                    </div>
-                    <div class="slide">
-                        <img
-                            loading="lazy"
-                            src="img/6.jpg?v=3"
-                            alt="Maquette van de nieuwe Tempel — Landjuweel 2026"
-                        />
-                    </div>
-                    <div class="slide">
-                        <img
-                            loading="lazy"
-                            src="img/7.jpg"
-                            alt="Ontwerpschets nieuwe Tempel"
-                        />
-                    </div>
-                    <div class="slide">
-                        <img
-                            loading="lazy"
-                            src="img/2.jpg"
-                            alt="Tempel op Nowhere Festival in Spanje 2016"
-                        />
-                    </div>
-                    <div class="slide">
-                        <img
-                            loading="lazy"
-                            src="img/4.jpg"
-                            alt="Tempel tijdens Landjuweel 2025"
-                        />
-                    </div>
-                    <div class="slide">
-                        <img
-                            loading="lazy"
-                            src="img/5.jpg"
-                            alt="Tempel tijdens Landjuweel 2025"
-                        />
-                    </div>
-                    <div class="slide">
-                        <img
-                            loading="lazy"
-                            src="img/3.jpg"
-                            alt="De Tempel op Ruigoord 2019"
-                        />
-                    </div>
-                    <div class="slide">
-                        <img
-                            loading="lazy"
-                            src="img/1.jpg"
-                            alt="Ontwerp stiltecentrum door David Frank, 2010"
-                        />
-                    </div>
-                </div>
-                <div class="dots" id="carousel-dots" aria-hidden="true"></div>
-            </div>
-
-            <div class="intro">
-                <h2>Een nieuwe Tempel voor het hele jaar</h2>
-                <p>
-                    Op Ruigoord staat al 10 jaar de Temple of Self. Dit open
-                    houten gebouw wordt met name gebruikt als een plek voor
-                    verstilling, verwondering en verbinding tijdens Landjuweel,
-                    het jaarlijkse zomerfestival en hoogtepunt in het dorp. We
-                    willen de huidige structuur gaan vervangen voor een bouw- en
-                    kunstwerk dat het hele jaar door gebruikt kan worden en nog
-                    minimaal 25 jaar weer en wind kan doorstaan.
-                </p>
-
-                <h2>De Temple of Self</h2>
-                <p>
-                    ‘De Tempel’ is een plek voor de spirituele dingen in het
-                    dorp. Een stilteplek waar mensen zich even kunnen
-                    terugtrekken — een thuis voor reflectie, persoonlijke groei
-                    en ontmoeting. Van meditatie en yoga tot kunst en dans, met
-                    een gezonde dosis glitter.
-                </p>
-
-                <h2>Een wonderlijke geschiedenis</h2>
-                <p>
-                    Deze Tempel is gebouwd in 2016 voor Nowhere Festival in
-                    Spanje. Daarna kwam de constructie mee terug naar Nederland
-                    en vond hier op wonderlijke wijze een thuis. Zes jaar eerder
-                    had David Frank — Ruigoorder van het eerste uur — al een
-                    stiltecentrum ontworpen, met bijna dezelfde maat en vorm. Hij
-                    had ook al een vergunning geregeld en het gebouw ingetekend in
-                    het bestemmingsplan, precies op deze plek.
-                </p>
-                <p>
-                    Doordat hij ziek werd is de bouw ervan nooit gerealiseerd.
-                    Maar de Tempel kon door dit pure toeval (of een kosmisch
-                    lek…?) blijven staan. En hierdoor kunnen we nu ook een nieuwe
-                    Tempel bouwen, want het huidige bouwwerk is na 10 jaar weer en
-                    wind aan vervanging toe.
-                </p>
-
-                <h2>Sparen voor de bouw</h2>
-                <p>
-                    Met de opbrengsten van afgelopen Landjuweel hebben we met een
-                    architect een nieuw ontwerp gemaakt. Dit jaar sparen we voor
-                    een mooi startbedrag voor de bouw. Er komt een Tempel die we
-                    het hele jaar door kunnen gebruiken, die we kunnen afsluiten en
-                    isoleren, en die nog zeker 25 jaar mee kan.
-                </p>
-                <p>
-                    In totaal hebben we naar schatting een paar ton nodig.
-                </p>
-                <p class="milestone">
-                    Met <strong>€5000</strong> kunnen we de ontwerpfase afronden.
-                    Daarna gaan we verder met een nieuwe financieringsronde voor
-                    de volgende stappen.
-                </p>
-                <p>
-                    €5.000 is ons eerste streefbedrag. 500 festival-vierders en
-                    Tempel-bewaarders die een tientje of meer doneren — dat moet
-                    lukken!
-                </p>
-                <p>
-                    <strong
-                        >Word jij onderdeel van dit nieuwe hoofdstuk? Dankjewel
-                        voor je bijdrage.</strong
-                    >
-                </p>
-            </div>
-
-            <a
-                class="cf-link"
-                href="https://whydonate.com/fundraising/new-temple-for-ruigoord"
-                target="_blank"
-                rel="noopener"
-                >Bekijk de volledige crowdfunding op Whydonate →</a
-            >
-
-            <!-- Network activation: contribute more than money -->
-            <section class="contribute" id="bijdragen">
-                <h2>Doe meer dan doneren</h2>
-                <p class="contribute-intro">
-                    We bouwen de nieuwe Tempel zoveel mogelijk samen. Heb je
-                    materialen, vakmanschap, een goed idee of tijd? Of wil je een
-                    groter bedrag doneren? Laat het weten — dan nemen we contact
-                    met je op.
-                </p>
-
-                <form id="contribute-form" class="contribute-form">
-                    <label class="field">
-                        <span>Naam</span>
-                        <input
-                            type="text"
-                            name="naam"
-                            required
-                            autocomplete="name"
-                            data-form-type="other"
-                            data-1p-ignore
-                            data-lpignore="true"
-                            data-bwignore
-                        />
-                    </label>
-                    <label class="field">
-                        <span>E-mail</span>
-                        <input
-                            type="email"
-                            name="email"
-                            required
-                            autocomplete="email"
-                            data-form-type="other"
-                            data-1p-ignore
-                            data-lpignore="true"
-                            data-bwignore
-                        />
-                    </label>
-
-                    <fieldset class="field">
-                        <legend>Hoe wil je bijdragen?</legend>
-                        <label class="check"
-                            ><input
-                                type="checkbox"
-                                name="bijdrage"
-                                value="Materialen"
-                            />
-                            Materialen</label
-                        >
-                        <label class="check"
-                            ><input
-                                type="checkbox"
-                                name="bijdrage"
-                                value="Vakmanschap / expertise"
-                            />
-                            Vakmanschap / expertise</label
-                        >
-                        <label class="check"
-                            ><input
-                                type="checkbox"
-                                name="bijdrage"
-                                value="Meedenken / ideeën"
-                            />
-                            Meedenken / ideeën</label
-                        >
-                        <label class="check"
-                            ><input
-                                type="checkbox"
-                                name="bijdrage"
-                                value="Handen / tijd"
-                            />
-                            Handen / tijd</label
-                        >
-                        <label class="check"
-                            ><input
-                                type="checkbox"
-                                name="bijdrage"
-                                value="Grotere donatie"
-                            />
-                            Grotere donatie</label
-                        >
-                        <label class="check"
-                            ><input
-                                type="checkbox"
-                                name="bijdrage"
-                                value="Anders"
-                            />
-                            Anders</label
-                        >
-                    </fieldset>
-
-                    <label class="field">
-                        <span>Toelichting</span>
-                        <textarea
-                            name="toelichting"
-                            rows="4"
-                            placeholder="Vertel kort wat je kunt of wilt bijdragen…"
-                        ></textarea>
-                    </label>
-
-                    <button type="submit" class="contribute-submit">
-                        Verstuur
-                    </button>
-                    <p class="form-status" id="form-status" role="status"></p>
-                </form>
-            </section>
-        </div>
-
-        <!-- Hidden target so the form POST doesn't navigate away (CORS-free) -->
-        <iframe
-            name="contribute-sink"
-            id="contribute-sink"
-            style="display: none"
-            title="verzenden"
-        ></iframe>
-
-        <!-- Lightbox: enlarged photo over the rest of the content -->
-        <div
-            id="lightbox"
-            class="lightbox"
-            hidden
-            role="dialog"
-            aria-modal="true"
-            aria-label="Vergrote foto"
-        >
-            <button
-                type="button"
-                class="lightbox-close"
-                id="lightbox-close"
-                aria-label="Sluiten"
-            >
-                ×
-            </button>
-            <button
-                type="button"
-                class="lightbox-nav lightbox-prev"
-                id="lightbox-prev"
-                aria-label="Vorige foto"
-            >
-                ‹
-            </button>
-            <img id="lightbox-img" alt="" />
-            <button
-                type="button"
-                class="lightbox-nav lightbox-next"
-                id="lightbox-next"
-                aria-label="Volgende foto"
-            >
-                ›
-            </button>
-        </div>
-
-        <script
-            src="https://plugin.whydonate.com/wp_styling.js"
-            type="text/javascript"
-        ></script>
-
-        <!-- Carousel: dots via IntersectionObserver + prev/next arrows -->
-        <script>
-            (function () {
-                const track = document.getElementById("carousel-track");
-                const dotsWrap = document.getElementById("carousel-dots");
-                const prev = document.getElementById("carousel-prev");
-                const next = document.getElementById("carousel-next");
-                if (!track || !dotsWrap) return;
-                const slides = Array.from(track.querySelectorAll(".slide"));
-                let active = 0;
-
-                // Video slide: swap facade for an autoplaying iframe on click.
-                const vSlide = track.querySelector(".slide.video");
-                if (vSlide) {
-                    const facade = vSlide.querySelector(".video-facade");
-                    facade.addEventListener("click", function () {
-                        const id = vSlide.getAttribute("data-youtube");
-                        const f = document.createElement("iframe");
-                        f.src =
-                            "https://www.youtube-nocookie.com/embed/" +
-                            id +
-                            "?autoplay=1&rel=0";
-                        f.allow =
-                            "accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture";
-                        f.allowFullscreen = true;
-                        f.title = "Video Temple of Self";
-                        vSlide.replaceChild(f, facade);
-                    });
-                }
-
-                // Build dots.
-                slides.forEach(function (_, i) {
-                    const b = document.createElement("button");
-                    b.className = "dot";
-                    b.type = "button";
-                    b.setAttribute("aria-label", "Ga naar foto " + (i + 1));
-                    if (i === 0) b.setAttribute("aria-current", "true");
-                    b.addEventListener("click", function () {
-                        goTo(i);
-                    });
-                    dotsWrap.appendChild(b);
-                });
-                const dots = Array.from(dotsWrap.children);
-
-                function setActive(i) {
-                    active = i;
-                    dots.forEach(function (d, j) {
-                        if (j === i) d.setAttribute("aria-current", "true");
-                        else d.removeAttribute("aria-current");
-                    });
-                    if (prev) prev.disabled = i <= 0;
-                    if (next) next.disabled = i >= slides.length - 1;
-                }
-
-                function goTo(i) {
-                    i = Math.max(0, Math.min(slides.length - 1, i));
-                    const s = slides[i];
-                    // Scroll the track so slide i is centred (no page scroll).
-                    track.scrollTo({
-                        left:
-                            s.offsetLeft -
-                            (track.clientWidth - s.offsetWidth) / 2,
-                        behavior: "smooth",
-                    });
-                    setActive(i);
-                }
-
-                if (prev)
-                    prev.addEventListener("click", function () {
-                        goTo(active - 1);
-                    });
-                if (next)
-                    next.addEventListener("click", function () {
-                        goTo(active + 1);
-                    });
-
-                // Track which slide is most visible → drives the dots.
-                const ratios = new Map();
-                const io = new IntersectionObserver(
-                    function (entries) {
-                        entries.forEach(function (e) {
-                            ratios.set(e.target, e.intersectionRatio);
-                        });
-                        let best = active,
-                            bestR = -1;
-                        slides.forEach(function (s, i) {
-                            const r = ratios.get(s) || 0;
-                            if (r > bestR) {
-                                bestR = r;
-                                best = i;
-                            }
-                        });
-                        if (best !== active) setActive(best);
-                    },
-                    { root: track, threshold: [0.25, 0.5, 0.75, 1] },
-                );
-                slides.forEach(function (s) {
-                    io.observe(s);
-                });
-
-                setActive(0);
-            })();
-        </script>
-
-        <!-- Lightbox: click a carousel photo to enlarge it, browse with
-             arrows / arrow keys (photos only, not the video). -->
-        <script>
-            (function () {
-                var box = document.getElementById("lightbox");
-                var big = document.getElementById("lightbox-img");
-                var closeBtn = document.getElementById("lightbox-close");
-                var prevBtn = document.getElementById("lightbox-prev");
-                var nextBtn = document.getElementById("lightbox-next");
-                var track = document.getElementById("carousel-track");
-                if (!box || !big || !track) return;
-
-                // Photo slides only (the video facade is excluded).
-                var photos = Array.prototype.slice.call(
-                    track.querySelectorAll(".slide:not(.video) img")
-                );
-                if (!photos.length) return;
-                var idx = 0;
-                var single = photos.length < 2;
-                if (single) {
-                    prevBtn.hidden = true;
-                    nextBtn.hidden = true;
-                }
-
-                function show(i) {
-                    idx = (i + photos.length) % photos.length; // wrap around
-                    var img = photos[idx];
-                    big.src = img.currentSrc || img.src;
-                    big.alt = img.alt || "";
-                }
-                function open(i) {
-                    show(i);
-                    box.hidden = false;
-                    document.body.style.overflow = "hidden";
-                    closeBtn.focus();
-                }
-                function close() {
-                    box.hidden = true;
-                    big.src = "";
-                    document.body.style.overflow = "";
-                }
-
-                photos.forEach(function (img, i) {
-                    img.addEventListener("click", function () {
-                        open(i);
-                    });
-                });
-
-                prevBtn.addEventListener("click", function (e) {
-                    e.stopPropagation();
-                    show(idx - 1);
-                });
-                nextBtn.addEventListener("click", function (e) {
-                    e.stopPropagation();
-                    show(idx + 1);
-                });
-                closeBtn.addEventListener("click", close);
-                box.addEventListener("click", function (e) {
-                    if (e.target === box) close(); // click on backdrop
-                });
-                document.addEventListener("keydown", function (e) {
-                    if (box.hidden) return;
-                    if (e.key === "Escape") close();
-                    else if (e.key === "ArrowLeft" && !single) show(idx - 1);
-                    else if (e.key === "ArrowRight" && !single) show(idx + 1);
-                });
-            })();
-        </script>
-
-        <!-- Hide currency selector + interval toggle inside the widget's shadow DOM -->
-        <script>
-            (function () {
-                // Double-class selectors (.x.x) raise specificity to (0,2,0)
-                // so these beat the widget's own (0,1,0) utility classes
-                // (e.g. wd:mt-5) regardless of stylesheet source order.
-                const CSS =
-                    ".wd-part-currency-group.wd-part-currency-group,.wd-part-interval-group.wd-part-interval-group{display:none !important;}" +
-                    ".wd-part-donation-image.wd-part-donation-image{margin-bottom:18px !important;}" +
-                    // Stack the card top vertically: big full-width image, our
-                    // counter below it (instead of side-by-side).
-                    ".wd-part-donation-info.wd-part-donation-info{flex-direction:column !important;}" +
-                    '.wd-part-donation-image[class*="28%"]{width:100% !important;flex:0 0 auto !important;}' +
-                    ".wd-part-donation-options-label.wd-part-donation-options-label{display:block !important;margin-top:56px !important;}" +
-                    ".wd-part-donation-options.wd-part-donation-options{margin-bottom:26px !important;}" +
-                    // Hide the widget's own counter (online-only) — we inject our
-                    // own total (incl. offline) in its place.
-                    ".wd-part-donation-summary.wd-part-donation-summary{display:none !important;}";
-                const MARK = "data-wd-hide-injected";
-                const TITLE = "Een nieuwe Tempel op Ruigoord";
-                const LEAD =
-                    "500 × €10, dat moet lukken! Help mee een nieuwe Tempel te bouwen die het hele jaar door gebruikt kan worden.";
-
-                function injectInto(root) {
-                    if (!root || root.querySelector("style[" + MARK + "]"))
-                        return;
-                    const style = document.createElement("style");
-                    style.setAttribute(MARK, "");
-                    style.textContent = CSS;
-                    root.appendChild(style);
-                }
-                // Put the title as a header at the top of the widget card,
-                // just above the image (inside the shadow DOM).
-                function insertTitle(root) {
-                    const info = root.querySelector(".wd-part-donation-info");
-                    if (!info || root.querySelector("[data-wd-title]")) return;
-                    const h = document.createElement("div");
-                    h.setAttribute("data-wd-title", "");
-                    h.textContent = TITLE;
-                    h.style.cssText =
-                        "text-align:center;color:#2E2C96;font-weight:700;" +
-                        "font-size:clamp(1.4rem,5vw,2rem);line-height:1.2;" +
-                        "margin:0 0 6px;font-family:Roboto,system-ui,sans-serif;";
-                    info.parentNode.insertBefore(h, info);
-
-                    const sub = document.createElement("div");
-                    sub.setAttribute("data-wd-subtitle", "");
-                    sub.textContent =
-                        "die het hele jaar door gebruikt kan worden";
-                    sub.style.cssText =
-                        "text-align:center;color:#6b6b76;font-weight:400;" +
-                        "font-size:1.05rem;line-height:1.3;margin:0 0 18px;" +
-                        "font-family:Roboto,system-ui,sans-serif;";
-                    info.parentNode.insertBefore(sub, info);
-                }
-                // Put the lead sentence just above the "Select Amount" label,
-                // inside the widget's shadow DOM (below the image).
-                function insertLead(root) {
-                    const label = root.querySelector(
-                        ".wd-part-donation-options-label",
-                    );
-                    if (!label || root.querySelector("[data-wd-lead]")) return;
-                    const p = document.createElement("p");
-                    p.setAttribute("data-wd-lead", "");
-                    p.textContent = LEAD;
-                    p.style.cssText =
-                        "margin:4px 0 0;font-size:1rem;line-height:1.5;" +
-                        "font-weight:600;color:#000000;";
-                    label.parentNode.insertBefore(p, label);
-                }
-                function scan(node) {
-                    if (!node || !node.querySelectorAll) return;
-                    if (node.shadowRoot) {
-                        injectInto(node.shadowRoot);
-                        insertTitle(node.shadowRoot);
-                        insertLead(node.shadowRoot);
-                        scan(node.shadowRoot);
-                    }
-                    node.querySelectorAll("*").forEach(function (el) {
-                        if (el.shadowRoot) {
-                            injectInto(el.shadowRoot);
-                            insertTitle(el.shadowRoot);
-                            insertLead(el.shadowRoot);
-                            scan(el.shadowRoot);
-                        }
-                    });
-                }
-                function run() {
-                    scan(document.body);
-                }
-                new MutationObserver(run).observe(document.body, {
-                    childList: true,
-                    subtree: true,
-                });
-                run();
-                const iv = setInterval(run, 500);
-                setTimeout(function () {
-                    clearInterval(iv);
-                }, 15000);
-            })();
-        </script>
-
-        <!-- Post-donation thank-you + contribution form -->
-        <script>
-            (function () {
-                // ---- Paste your deployed Google Apps Script web-app URL here.
-                // Until it's set, the form shows a friendly "coming soon" note.
-                var CONTRIBUTE_ENDPOINT =
-                    "https://script.google.com/macros/s/AKfycbwHfXmCius8pLBljWaZ45mYwpfqcWCJm3UizrwsW0TqMiZVLuYvyFDuKlG4-oPFgut3iA/exec";
-
-                // 1) Thank-you banner: the WhyDonate widget returns to this same
-                // page after payment with ?orderId= (Stripe also adds
-                // redirect_status=succeeded). Show a clear thank-you when so.
-                var qs = new URLSearchParams(window.location.search);
-                var donated =
-                    qs.has("orderId") ||
-                    qs.get("redirect_status") === "succeeded" ||
-                    qs.has("payment_intent");
-                if (donated) {
-                    var t = document.getElementById("thanks");
-                    if (t) {
-                        t.hidden = false;
-                        t.scrollIntoView({ block: "start" });
-                    }
-                }
-
-                // 2) Contribution form → POST to Apps Script via hidden iframe.
-                var form = document.getElementById("contribute-form");
-                var statusEl = document.getElementById("form-status");
-                var sink = document.getElementById("contribute-sink");
-                if (!form) return;
-
-                if (!CONTRIBUTE_ENDPOINT) {
-                    form.addEventListener("submit", function (e) {
-                        e.preventDefault();
-                        statusEl.className = "form-status err";
-                        statusEl.textContent =
-                            "Het formulier is nog niet actief. Probeer het later opnieuw.";
-                    });
-                    return;
-                }
-
-                form.action = CONTRIBUTE_ENDPOINT;
-                form.method = "POST";
-                form.target = "contribute-sink";
-
-                var submitted = false;
-                form.addEventListener("submit", function (e) {
-                    // Require at least one contribution type.
-                    var checked = form.querySelectorAll(
-                        'input[name="bijdrage"]:checked'
-                    ).length;
-                    if (!checked) {
-                        e.preventDefault();
-                        statusEl.className = "form-status err";
-                        statusEl.textContent =
-                            "Kies minstens één manier waarop je wilt bijdragen.";
-                        return;
-                    }
-                    var btn = form.querySelector(".contribute-submit");
-                    if (btn) btn.disabled = true;
-                    submitted = true;
-                    statusEl.className = "form-status";
-                    statusEl.textContent = "Versturen…";
-                });
-
-                // The hidden iframe fires load when the POST completes.
-                sink.addEventListener("load", function () {
-                    if (!submitted) return;
-                    statusEl.className = "form-status ok";
-                    statusEl.textContent =
-                        "Dankjewel! We hebben je bericht ontvangen en nemen contact op.";
-                    form.reset();
-                    var btn = form.querySelector(".contribute-submit");
-                    if (btn) btn.disabled = false;
-                    submitted = false;
-                });
-            })();
-        </script>
-
-        <!-- Own donation counter injected INTO the widget card (shadow DOM).
-             Total = online + offline (the widget omits offline). -->
-        <script>
-            (function () {
-                var URL_ =
-                    "https://fundraiser.whydonate.dev/fundraiser/get" +
-                    "?slug=new-temple-for-ruigoord&language=nl";
-                var DATA = null; // filled after fetch
-
-                function nl(n) {
-                    return Number(n).toLocaleString("nl-NL");
-                }
-
-                // Collect matches for a selector across all open shadow roots.
-                function deepQueryAll(sel) {
-                    var out = [];
-                    (function walk(root) {
-                        if (!root.querySelectorAll) return;
-                        root.querySelectorAll(sel).forEach(function (el) {
-                            out.push(el);
-                        });
-                        root.querySelectorAll("*").forEach(function (el) {
-                            if (el.shadowRoot) walk(el.shadowRoot);
-                        });
-                    })(document.body);
-                    return out;
-                }
-
-                function counterMarkup() {
-                    return (
-                        '<div data-c-amount style="font-size:1.7rem;font-weight:700;color:#2E2C96;line-height:1.1;">' +
-                        "</div>" +
-                        '<div data-c-target style="color:#6b6b76;font-size:1rem;margin-top:2px;"></div>' +
-                        '<div role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Voortgang inzameling" data-c-bar-wrap style="height:9px;border-radius:6px;background:#e6e6ec;overflow:hidden;margin:12px 0 6px;">' +
-                        '<span data-c-bar style="display:block;height:100%;width:0;background:#32BF55;border-radius:6px;"></span>' +
-                        "</div>" +
-                        '<div data-c-pct style="color:#6b6b76;font-size:0.92rem;"></div>'
-                    );
-                }
-
-                // Insert our counter beside the image (where the hidden widget
-                // summary used to be), once per widget.
-                function ensureCounter() {
-                    deepQueryAll(".wd-part-donation-info").forEach(function (
-                        info
-                    ) {
-                        var root = info.getRootNode();
-                        if (root.querySelector && root.querySelector("[data-c]"))
-                            return;
-                        var box = document.createElement("div");
-                        box.setAttribute("data-c", "");
-                        box.style.cssText =
-                            "flex:1 1 auto;min-width:0;display:flex;flex-direction:column;justify-content:center;";
-                        box.innerHTML = counterMarkup();
-                        info.appendChild(box);
-                    });
-                    paint();
-                }
-
-                function paint() {
-                    if (!DATA) return;
-                    deepQueryAll("[data-c]").forEach(function (box) {
-                        var a = box.querySelector("[data-c-amount]");
-                        var t = box.querySelector("[data-c-target]");
-                        var bw = box.querySelector("[data-c-bar-wrap]");
-                        var bar = box.querySelector("[data-c-bar]");
-                        var pctEl = box.querySelector("[data-c-pct]");
-                        a.textContent = DATA.sym + " " + nl(DATA.total);
-                        if (DATA.target > 0) {
-                            t.textContent =
-                                "opgehaald van " + DATA.sym + " " + nl(DATA.target);
-                            bar.style.width = DATA.pct + "%";
-                            bw.setAttribute("aria-valuenow", DATA.pctRound);
-                            pctEl.textContent = DATA.pctRound + "% opgehaald";
-                        } else {
-                            bw.style.display = "none";
-                        }
-                    });
-                }
-
-                fetch(URL_)
-                    .then(function (r) {
-                        if (!r.ok) throw new Error("http " + r.status);
-                        return r.json();
-                    })
-                    .then(function (json) {
-                        var d = json && json.data && json.data.result;
-                        if (!d || d.is_draft === true || d.is_opened === false)
-                            return;
-                        var don = d.donation;
-                        if (!don) return;
-                        var online = Number(don.amount) || 0;
-                        var offline =
-                            (don.offline_donation &&
-                                Number(don.offline_donation.amount)) ||
-                            0;
-                        var total = online + offline;
-                        var target = Number(d.amount_target) || 0;
-                        var rawPct = target > 0 ? (total / target) * 100 : 0;
-                        DATA = {
-                            sym: d.currency_symbol || "€",
-                            total: total,
-                            target: target,
-                            pct: Math.min(100, Math.max(total > 0 ? 2 : 0, rawPct)),
-                            pctRound: Math.min(100, Math.round(rawPct)),
-                        };
-                        paint();
-                    })
-                    .catch(function () {
-                        /* fail silently: no counter, page stays usable */
-                    });
-
-                // Inject as the widget renders (and re-check on re-render).
-                new MutationObserver(ensureCounter).observe(document.body, {
-                    childList: true,
-                    subtree: true,
-                });
-                ensureCounter();
-                var iv = setInterval(ensureCounter, 500);
-                setTimeout(function () {
-                    clearInterval(iv);
-                }, 15000);
-            })();
-        </script>
-    </body>
+<!-- ===== ANIMATIE GROOT, opent met de knop bovenin ===== -->
+<dialog class="bios" id="bios" aria-label="3D animatie van de nieuwe Tempel">
+  <video id="biosfilm" controls muted playsinline preload="none" aria-label="3D animatie van het ontwerp van de nieuwe Tempel op Ruigoord"></video>
+  <button class="dicht" id="biosdicht" type="button" aria-label="Sluit de animatie"><svg viewBox="0 0 16 16" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
+</dialog>
+<script src="js/site.js?v=46d2fc61"></script>
+<script src="js/kopfilm.js?v=76ebb129"></script>
+</body>
 </html>
